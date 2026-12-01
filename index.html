@@ -242,6 +242,40 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
 .ptotal p{margin:0;flex:1;min-width:220px;font-size:15px}
 @media(max-width:639px){.pn6{transform:translate(-50%,-50%);font-size:14px;max-width:none}}
 @media(prefers-reduced-motion:reduce){.pn6.pop,.br.grow{animation:none}}
+.why{padding:0}
+.wstage{position:sticky;top:0;height:calc(100svh - var(--bar));overflow:hidden}
+.whead{position:absolute;left:max(5vw,16px);top:clamp(20px,5vh,52px);z-index:3}
+.whead h2{margin-top:8px}
+.wground{position:absolute;left:0;right:0;bottom:0;height:18%;background:linear-gradient(#7fbf5a 0 8px,#5aa042 8px 20px,#c9a46a 20px 34px,#5aa042 34px)}
+.wfield{position:absolute;inset:0;z-index:2}
+.wp{position:absolute;bottom:18%;transform:translate(-50%,40px);opacity:0;transition:opacity .4s,transform .5s cubic-bezier(.34,1.56,.64,1)}
+.wp.in{opacity:1;transform:translate(-50%,0)}
+.wp .fig{display:flex;align-items:flex-end;gap:4px}
+.bub{position:absolute;bottom:92px;left:50%;width:min(176px,15vw);transform:translateX(-50%) scale(.6);transform-origin:50% 100%;opacity:0;background:#fff;border:3px solid #1c2a1f;box-shadow:4px 4px 0 #1c2a1f33;padding:8px 10px;font-size:14px;line-height:1.3;transition:opacity .3s,transform .4s cubic-bezier(.34,1.56,.64,1)}
+.wp.hi .bub{bottom:250px}
+.bub::after{content:"";position:absolute;left:50%;bottom:-11px;width:12px;height:12px;background:#fff;border-right:3px solid #1c2a1f;border-bottom:3px solid #1c2a1f;transform:translateX(-50%) rotate(45deg)}
+.wp.hi .bub::after{display:none}
+.wp.l .bub{left:0;transform:translateX(-12%) scale(.6)}
+.wp.r .bub{left:auto;right:0;transform:translateX(12%) scale(.6)}
+.wp.in .bub{opacity:.5;transform:translateX(-50%) scale(1)}
+.wp.l.in .bub{transform:translateX(-12%) scale(1)}
+.wp.r.in .bub{transform:translateX(12%) scale(1)}
+.wp.cur .bub{opacity:1;border-color:#e8590c;z-index:2}
+.wq{display:block;font:700 16px/1.15 "Pixelify Sans",sans-serif;margin-bottom:6px}
+.wf{display:block;opacity:.85}
+.wcrowd{position:absolute;inset:0;z-index:1}
+.wm{position:absolute;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}
+.wstage.done .wm{opacity:.9;transform:none}
+.wstage.done .wp{opacity:0;transform:translate(-50%,40px)}
+.wfinal{position:absolute;left:50%;top:36%;transform:translate(-50%,20px);z-index:3;opacity:0;text-align:center;font:700 clamp(26px,3.4vw,40px)/1.15 "Pixelify Sans",sans-serif;background:#e6f4c9e6;padding:14px 22px;border:4px solid #1c2a1f;transition:opacity .5s .4s,transform .5s .4s;width:max-content;max-width:90%}
+.wfinal span{display:block;font-size:.7em;margin-top:8px;color:#c2410c}
+.wstage.done .wfinal{opacity:1;transform:translate(-50%,0)}
+.wsteps{position:relative;margin-top:calc(var(--bar) - 100svh);pointer-events:none}
+.wstep{height:70svh}
+.wstep:last-child{height:100svh}
+@media(max-width:899px){.bub{width:min(240px,70vw);bottom:96px}.wp.hi .bub{bottom:96px}.wp.in:not(.cur) .bub{opacity:0;pointer-events:none}.wp.hi .bub::after{display:block}}
+@media(max-width:600px){.wp .fig svg{width:auto;height:58px}.bub{bottom:70px}.wp.hi .bub{bottom:70px}}
+@media(prefers-reduced-motion:reduce){.wp,.bub,.wm,.wfinal{transition:none}}
 /* trail bar */
 .trail{position:fixed;left:0;right:0;bottom:0;height:var(--bar);z-index:10;background:#bfe6ff;border-top:4px solid #14283a}
 .trail svg{position:absolute;inset:0;width:100%;height:100%;shape-rendering:crispEdges}
@@ -316,9 +350,20 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
  </div>
 </section>
 
-<section class="band deep" id="m3" data-name="Who's on the trail">
+<section class="band meadow why" id="m3" data-name="Why people hike">
+ <div class="stage wstage" id="wstage">
+  <div class="whead"><span class="mk">Mile 3</span><h2>Why do people hike?</h2></div>
+  <div class="wcrowd" id="wcrowd" aria-hidden="true"></div>
+  <div class="wfield" id="wfield"></div>
+  <div class="wfinal" id="wfinal"><b class="n">63.4 million</b> hikers. Millions of reasons.<span>So who are they?</span></div>
+  <div class="wground"></div>
+ </div>
+ <div class="steps wsteps" id="wsteps"></div>
+</section>
+
+<section class="band deep" id="m4" data-name="Who's on the trail">
  <div class="wrap">
-  <span class="mk">Mile 3</span>
+  <span class="mk">Mile 4</span>
   <h2>Who's on the trail?</h2>
   <p class="lead3">Meet five hikers. Then see the crowd they come from.</p>
   <div class="tabs" role="tablist" id="q3tabs">
@@ -340,7 +385,7 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
 
   </div>
   <div class="sumpanel" id="q3sum">
-   <span class="mk">Mile 3 · What we learned</span>
+   <span class="mk">Mile 4 · What we learned</span>
    <h2>Who's on the trail, in three lines</h2>
    <div class="sumgrid">
     <div class="sbox"><b class="n">Half</b> of everyday hikers are women (31.4 million). On the PCT it's <b class="n">37%</b>.</div>
@@ -351,9 +396,9 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
  </div>
 </section>
 
-<section class="band forest" id="m4" data-name="Where they go">
+<section class="band forest" id="m5" data-name="Where they go">
  <div class="wrap">
-  <span class="mk">Mile 4</span>
+  <span class="mk">Mile 5</span>
   <h2>Where do people go?</h2>
   <p class="lead5">Each dot is one of America's 63 national parks. The darker the dot, the more people visited in 2025. Flags mark the five busiest trails. Hover or tap to explore.</p>
   <div class="mapbox" id="mapbox">
@@ -369,9 +414,9 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
 </section>
 
 
-<section class="band alpine" id="m5" data-name="Pack your bag">
+<section class="band alpine" id="m6" data-name="Pack your bag">
  <div class="wrap">
-  <span class="mk">Mile 5</span>
+  <span class="mk">Mile 6</span>
   <h2>What do you need to start?</h2>
   <div class="tabs6" role="tablist" id="tabs6">
    <button role="tab" aria-selected="true" data-t="0">A few hours</button>
@@ -406,6 +451,7 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
    <li><a href="https://appalachiantrail.org/">Appalachian Trail Conservancy</a> and <a href="https://www.pcta.org/">Pacific Crest Trail Association</a></li>
    <li><a href="https://www.halfwayanywhere.com/trails/pacific-crest-trail/pct-hiker-survey-2025/">Halfway Anywhere</a></li>
    <li><a href="https://outdoorindustry.org/reports/">Outdoor Industry Association</a></li>
+   <li>Research: <a href="https://js.sagamorepub.com/jpra/article/view/9176">Wilcer et al. 2019, day-hiker motivations</a>; <a href="https://www.sciencedaily.com/releases/2019/06/190613095227.htm">White et al. 2019, 120 minutes in nature</a>; <a href="https://www.rei.com/blog/?p=202941">American Nature &amp; Health Survey</a></li>
    <li><a href="https://en.wikipedia.org/wiki/List_of_national_parks_of_the_United_States">Wikipedia</a> (national parks list and hiking history)</li>
   </ul>
  </div>
@@ -722,7 +768,7 @@ function layout(){
     lab.innerHTML=`<b class="n">${cats[b.k][1]<1?'<1':Math.round(cats[b.k][1])}%</b><span></span>`;lab.lastChild.textContent=cats[b.k][0];cw.appendChild(lab)});
   for(;idx<100;idx++)people[idx].style.opacity='0';
   
-  document.querySelectorAll('#m3 .def').forEach(d=>d.classList.toggle('on',d.dataset.d===st.g));
+  document.querySelectorAll('#m4 .def').forEach(d=>d.classList.toggle('on',d.dataset.d===st.g));
 }
 function setSeg(id,attr,val){document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]===val?'true':'false'))}
 function show(view){const c=view==='crowd';document.getElementById('crowd').hidden=!c;peopleEl.hidden=c;document.getElementById('compnote').hidden=c;
@@ -855,6 +901,39 @@ nodes.addEventListener('pointerover',showTip);nodes.addEventListener('focusin',s
 stage.addEventListener('pointerleave',()=>{tip.hidden=true});
 total(0);
 let lw=0;const roP=new ResizeObserver(()=>{const w=stage.clientWidth;if(Math.abs(w-lw)>2){lw=w;render(false)}});roP.observe(stage);
+}
+</script>
+<script>
+{
+const PEOPLE=[
+ {q:"I just want to be in nature.",f:"The #1 reason in a survey of <b class='n'>1,934</b> New Year's Day hikers",p:{h:"#2f6f3e",r:"#6b4423",s:"#f2c39b",c:"#3a86c8"}},
+ {q:"First time! I'm trying something new.",f:"First-time hikers' top reason",p:{h:"#ff7a2f",r:"#2b1d12",s:"#c98e62",c:"#ffd34d"}},
+ {q:"It's my workout.",f:"Older hikers hike most for <b class='n'>exercise</b>",p:{h:"#3a86c8",r:"#d9d9d9",s:"#e8b48a",c:"#d6402b"}},
+ {q:"Time with my kid, no screens.",f:"Families hike to spend time together",p:{h:"#7b4fa3",r:"#3b2414",s:"#8d5a3b",c:"#2f6f3e"},kid:{h:"#ffd34d",r:"#3b2414",s:"#8d5a3b",c:"#ff7a2f"}},
+ {q:"It melts my stress.",f:"Fun, fitness and <b class='n'>stress relief</b> top the list",p:{h:"#d6402b",r:"#1c1c1c",s:"#f2c39b",c:"#7b4fa3"}},
+ {q:"Two hours a week keeps me well.",f:"<b class='n'>120 min</b> a week in nature is linked to better health. <b class='n'>45%</b> of Americans don't get it.",p:{h:"#1c2a1f",r:"#6b4423",s:"#c98e62",c:"#ff7a2f"}},
+ {q:"I came for the hiking club.",f:"Hiking clubs grew <b class='n'>6×</b> in 2025",p:{h:"#ffd34d",r:"#2b1d12",s:"#5c3a24",c:"#3a86c8"}}
+];
+const BIG=["...hhhh...","..hhhhhh..","..rssssr..","...ssss...","....ss....","..cccccc..",".scccccccs",".scccccccs","..cccccc..","..pppppp..","..pp..pp..","..pp..pp..",".kkk..kkk."];
+const KID=["...hhhh...","..hhhhhh..","..rssssr..","...ssss...","..cccccc..",".scccccccs","..cccccc..","..pp..pp..",".kkk..kkk."];
+const MINI=["..hh..",".hhhh.","..ss..",".cccc.","sccccs",".cccc.",".pppp.",".p..p.",".k..k."];
+const spr=(g,pal,c)=>`<svg width="${g[0].length*c}" height="${g.length*c}" style="shape-rendering:crispEdges">${g.map((row,y)=>[...row].map((ch,x)=>ch==='.'?'':`<rect x="${x*c}" y="${y*c}" width="${c}" height="${c}" fill="${({h:pal.h,r:pal.r,s:pal.s,c:pal.c,p:'#4a3a2a',k:'#14140f'})[ch]}"/>`).join('')).join('')}</svg>`;
+const field=document.getElementById('wfield'),crowd=document.getElementById('wcrowd'),steps=document.getElementById('wsteps'),final=document.getElementById('wfinal'),stage=document.getElementById('wstage');
+const N=PEOPLE.length;
+field.innerHTML=PEOPLE.map((p,i)=>{const x=((i+.5)/N*100).toFixed(2);const edge=i===0?' l':i===N-1?' r':'';
+  return `<div class="wp${i%2?' hi':''}${edge}" style="left:${x}%"><div class="bub"><span class="wq">“${p.q}”</span><span class="wf">${p.f}</span></div><div class="fig">${spr(BIG,p.p,6)}${p.kid?spr(KID,p.kid,5):''}</div></div>`}).join('');
+let seed=21;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const SH=["#8fd3ff","#ffd34d","#b9e28c","#f2a7c3","#c9b8f0","#f7c58b","#9fe0d0","#ff7a2f"],SK=["#f2c39b","#e8b48a","#c98e62","#8d5a3b","#5c3a24"];
+let ch='';for(let i=0;i<90;i++){const x=(rnd()*96+2).toFixed(1),y=(rnd()*30).toFixed(1);ch+=`<div class="wm" style="left:${x}%;bottom:calc(18% + ${y}%);transition-delay:${(rnd()*.9).toFixed(2)}s">${spr(MINI,{h:'#14140f',r:'#14140f',s:SK[Math.floor(rnd()*5)],c:SH[Math.floor(rnd()*8)]},3)}</div>`}
+crowd.innerHTML=ch;
+steps.innerHTML=Array.from({length:N+1},(_,i)=>`<div class="wstep" data-s="${i}"></div>`).join('');
+const wps=[...field.querySelectorAll('.wp')];
+function set(k){wps.forEach((w,i)=>{w.classList.toggle('in',i<=k&&k<N);w.classList.toggle('cur',i===k)});
+  const done=k>=N;stage.classList.toggle('done',done)}
+set(-1);
+const ioW=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)set(+e.target.dataset.s)}),{rootMargin:'-45% 0px -50% 0px'});
+steps.querySelectorAll('.wstep').forEach(s=>ioW.observe(s));
+const top=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.boundingClientRect.top>0)set(-1)}),{rootMargin:'0px 0px -60% 0px'});
 }
 </script>
 </body>
