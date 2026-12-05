@@ -77,6 +77,29 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
 .res{list-style:none;padding:0;margin:0;font-size:18px;display:grid;gap:10px}
 .res li::before{content:"▸ ";color:#ffb27a}
 .res a{color:#e4ecf7}
+/* summary */
+.sumwrap{max-width:1100px}
+.sumwrap .verdict{max-width:20ch}
+.sumlead{font-size:clamp(18px,1.6vw,21px);max-width:58ch;margin-bottom:30px}
+.lessons{list-style:none;padding:0;margin:0 0 40px;display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1099px){.lessons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.lessons{grid-template-columns:1fr}}
+.lessons li{position:relative;background:var(--card);border:4px solid var(--sink);box-shadow:6px 6px 0 color-mix(in srgb,var(--sink) 25%,transparent);padding:16px 16px 14px}
+.lessons .ln{position:absolute;top:-4px;right:-4px;background:var(--sink);color:var(--card);font-family:"Pixelify Sans",sans-serif;font-size:16px;padding:2px 9px}
+.lessons b{display:block;font-family:"Pixelify Sans",sans-serif;font-size:22px;line-height:1.1;padding-right:28px}
+.lessons .bn{display:block;font-family:"Pixelify Sans",sans-serif;font-weight:700;font-size:clamp(32px,3vw,42px);line-height:1.05;color:var(--accent);margin:10px 0 8px}
+.lessons p{font-size:15px;margin:0}
+.lessons .n,.recap .n{color:var(--accent);font-weight:700}
+.rch{font-size:24px;margin:0 0 12px}
+.recap{list-style:none;padding:0;margin:0 0 36px;display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:899px){.recap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.recap{grid-template-columns:1fr}}
+.recap a{display:block;height:100%;text-decoration:none;border:3px dashed var(--sink);padding:10px 12px;font-size:14px;line-height:1.35;transition:background .2s,border-color .2s}
+.recap a:hover,.recap a:focus-visible{background:var(--card);border-style:solid;border-color:var(--accent);outline:none}
+.recap i{display:block;font-style:normal;font-family:"Pixelify Sans",sans-serif;color:var(--accent);font-size:15px}
+.recap b{display:block;font-family:"Pixelify Sans",sans-serif;font-size:19px;margin:2px 0 4px}
+.sumclose{font-size:clamp(20px,2vw,26px);max-width:40ch;border-left:6px solid var(--accent);padding:4px 0 4px 14px;margin:0}
+.sumclose b{font-family:"Pixelify Sans",sans-serif;font-weight:700}
 .sumempty{min-height:calc(100svh - var(--bar) - 120px)}
 .srcs{columns:2 22em;column-gap:40px;font-size:15px;padding-left:1.6em;margin:0}
 .srcs li{break-inside:avoid;margin-bottom:10px}
@@ -433,10 +456,27 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
  </div>
 </section>
 
-<section class="band snow" id="summit" data-name="Summary">
- <div class="wrap sumempty">
-  <span class="mk">Summary</span>
-  <h2>Summary</h2>
+<section class="band snow" id="summit" data-name="The summit">
+ <div class="wrap sumwrap">
+  <span class="mk">Summary · The summit</span>
+  <h2 class="verdict">Hiking looks young, free and wide open. The data says: not quite.</h2>
+  <p class="sumlead">The boom is real. We hike because we need nature, and almost half of us aren't getting enough of it. But the trail is getting older, it costs more than a pair of shoes, and most of us crowd onto the same few paths.</p>
+  <ol class="lessons">
+   <li><span class="ln">1</span><b>The boom is real</b><span class="bn">+54%</span><p>U.S. searches for "hiking" in 2026 vs 2025, same months. AllTrails passed <span class="n">100 million</span> members.</p></li>
+   <li><span class="ln">2</span><b>It's not just for the young</b><span class="bn">29% → 41%</span><p>Americans 65+ who get outside, in five years. Yet <span class="n">89%</span> of PCT thru-hikers are white.</p></li>
+   <li><span class="ln">3</span><b>We all go to the same places</b><span class="bn">52%</span><p>of national park visits go to just <span class="n">10</span> of the <span class="n">63</span> parks.</p></li>
+   <li><span class="ln">4</span><b>It isn't free</b><span class="bn">$596+</span><p>for a basic day-hike kit. One night out starts at <span class="n">$1,641</span>.</p></li>
+  </ol>
+  <h3 class="rch">The trail so far</h3>
+  <ol class="recap">
+   <li><a href="#m1"><i>Mile 1</i><b>Is it real?</b><span>Yes. Searches hit a 5-year high in June 2026.</span></a></li>
+   <li><a href="#m2"><i>Mile 2</i><b>History</b><span>Two centuries of trails, pushed by books, a film and a pandemic.</span></a></li>
+   <li><a href="#m3"><i>Mile 3</i><b>Why we hike</b><span>For nature. 45% of us get less than 2 hours a week.</span></a></li>
+   <li><a href="#m4"><i>Mile 4</i><b>Who's on the trail</b><span>Half women, getting older, still mostly white.</span></a></li>
+   <li><a href="#m5"><i>Mile 5</i><b>Where they go</b><span>A few famous parks take most of the crowd.</span></a></li>
+   <li><a href="#m6"><i>Mile 6</i><b>Pack your bag</b><span>$596 to $3,213, depending on how far you go.</span></a></li>
+  </ol>
+  <p class="sumclose">So go. <b>Start with what you have, pick a quieter park, and bring someone new.</b></p>
  </div>
 </section>
 
