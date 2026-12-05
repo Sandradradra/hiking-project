@@ -296,9 +296,6 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
 /* trail bar */
 .trail{position:fixed;left:0;right:0;bottom:0;height:var(--bar);z-index:10;background:#bfe6ff;border-top:4px solid #14283a}
 .trail svg{position:absolute;inset:0;width:100%;height:100%;shape-rendering:crispEdges}
-.trail .mtn{position:absolute;left:max(2vw,12px);top:30px;font-size:13px;opacity:.85;color:#14283a;background:#bfe6ffd9;padding:0 6px;z-index:2;white-space:nowrap}
-.trail .mtn b{font-family:"Pixelify Sans",sans-serif}
-@media(max-width:760px){.trail .mtn{display:none}}
 .trail .read{position:absolute;left:max(2vw,12px);top:8px;font-size:15px;color:#14283a;background:#bfe6ffd9;padding:0 6px;z-index:2;white-space:nowrap;max-width:70vw;overflow:hidden;text-overflow:ellipsis}
 .flag{position:absolute;bottom:0;width:30px;height:44px;margin-left:-6px;border:0;padding:0;background:none;cursor:pointer;z-index:1}
 .flag:focus-visible{outline:3px solid #14283a}
@@ -477,8 +474,7 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
 
 <nav class="trail" id="trail" aria-label="Trail progress">
   <svg id="tsvg" aria-hidden="true"></svg>
-  <div class="read" id="read">Trailhead · 8,360 ft</div>
-  <div class="mtn" id="mtn"><b>Mt. Whitney, CA</b> · 14,505 ft · 11 mi trail</div>
+  <div class="read" id="read">Trailhead · 0 ft</div>
 </nav>
 
 <script>
@@ -562,7 +558,7 @@ function drawBar(){
   flags.forEach(f=>{const x=Math.round(xOf(f.t)),y=gy(f.t);fo+=R(x,y-26,2,26,'#14283a')+R(x+2,y-26,12,8,f.sec.id==='summit'?'#d6402b':'#ffd34d');
     const b=document.createElement('button');b.className='flag';b.style.left=x+'px';b.style.bottom=(H-y)+'px';
     const id=f.sec.id,label=id==='summit'?'Top':id==='camp'?'Camp':id.slice(1);
-    b.innerHTML='<span></span>';b.firstChild.textContent=label;if(id==='summit')b.title='Summit: Mt. Whitney, 14,505 ft';b.setAttribute('aria-label','Go to '+f.sec.dataset.name);b.title=f.sec.dataset.name;
+    b.innerHTML='<span></span>';b.firstChild.textContent=label;b.setAttribute('aria-label','Go to '+f.sec.dataset.name);b.title=f.sec.dataset.name;
     b.onclick=()=>f.sec.scrollIntoView({behavior:reduce?'auto':'smooth'});bar.appendChild(b)});
   fg.innerHTML=fo;update();
 }
@@ -574,10 +570,7 @@ function update(){
   hk.setAttribute('transform',dir>0?`translate(${Math.round(x-12)},${gy0-36})`:`translate(${Math.round(x+12)},${gy0-36}) scale(-1,1)`);
   hk.innerHTML=sprite(frame);
   let cur='Trailhead';for(const f of flags)if(p>=f.t-.002)cur=(f.sec.querySelector('.mk')?.textContent.split('·')[0].trim()||'')+' · '+f.sec.dataset.name;
-  const top=flags.find(f=>f.sec.id==='summit'),tT=top?top.t:1,q=Math.min(p,tT);
-  const ft=Math.round((8360+(elev(q)-elev(0))/(elev(tT)-elev(0))*6145)/5)*5,left=11*(1-q/tT);
-  const done=left<=.05,where=done?'summit reached':left.toFixed(1)+' mi to the summit',fts=done?'14,505':ft.toLocaleString('en-US');
-  read.textContent=(innerWidth<600?cur.split(' · ')[0]:cur)+' · '+fts+' ft · '+where;
+  read.textContent=cur+' · '+Math.round(elev(p)/elev(1)*14505).toLocaleString('en-US')+' ft';
 }
 const ro=new ResizeObserver(drawBar);ro.observe(bar);
 addEventListener('scroll',update,{passive:true});
