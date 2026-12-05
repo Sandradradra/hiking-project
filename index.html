@@ -77,29 +77,6 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
 .res{list-style:none;padding:0;margin:0;font-size:18px;display:grid;gap:10px}
 .res li::before{content:"▸ ";color:#ffb27a}
 .res a{color:#e4ecf7}
-/* summary */
-.sumwrap{max-width:1100px}
-.sumwrap .verdict{max-width:20ch}
-.sumlead{font-size:clamp(18px,1.6vw,21px);max-width:58ch;margin-bottom:30px}
-.lessons{list-style:none;padding:0;margin:0 0 40px;display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:1099px){.lessons{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.lessons{grid-template-columns:1fr}}
-.lessons li{position:relative;background:var(--card);border:4px solid var(--sink);box-shadow:6px 6px 0 color-mix(in srgb,var(--sink) 25%,transparent);padding:16px 16px 14px}
-.lessons .ln{position:absolute;top:-4px;right:-4px;background:var(--sink);color:var(--card);font-family:"Pixelify Sans",sans-serif;font-size:16px;padding:2px 9px}
-.lessons b{display:block;font-family:"Pixelify Sans",sans-serif;font-size:22px;line-height:1.1;padding-right:28px}
-.lessons .bn{display:block;font-family:"Pixelify Sans",sans-serif;font-weight:700;font-size:clamp(32px,3vw,42px);line-height:1.05;color:var(--accent);margin:10px 0 8px}
-.lessons p{font-size:15px;margin:0}
-.lessons .n,.recap .n{color:var(--accent);font-weight:700}
-.rch{font-size:24px;margin:0 0 12px}
-.recap{list-style:none;padding:0;margin:0 0 36px;display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
-@media(max-width:899px){.recap{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.recap{grid-template-columns:1fr}}
-.recap a{display:block;height:100%;text-decoration:none;border:3px dashed var(--sink);padding:10px 12px;font-size:14px;line-height:1.35;transition:background .2s,border-color .2s}
-.recap a:hover,.recap a:focus-visible{background:var(--card);border-style:solid;border-color:var(--accent);outline:none}
-.recap i{display:block;font-style:normal;font-family:"Pixelify Sans",sans-serif;color:var(--accent);font-size:15px}
-.recap b{display:block;font-family:"Pixelify Sans",sans-serif;font-size:19px;margin:2px 0 4px}
-.sumclose{font-size:clamp(20px,2vw,26px);max-width:40ch;border-left:6px solid var(--accent);padding:4px 0 4px 14px;margin:0}
-.sumclose b{font-family:"Pixelify Sans",sans-serif;font-weight:700}
 .sumempty{min-height:calc(100svh - var(--bar) - 120px)}
 .srcs{columns:2 22em;column-gap:40px;font-size:15px;padding-left:1.6em;margin:0}
 .srcs li{break-inside:avoid;margin-bottom:10px}
@@ -211,9 +188,9 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
 .lead5{font-size:17px;margin-bottom:18px;max-width:62ch}
 .mapbox{position:relative;width:100%;max-width:1100px}
 #usmap{display:block;shape-rendering:crispEdges}
-#usmap .pk circle{stroke:#fff;stroke-width:1.5;shape-rendering:geometricPrecision;transition:r .15s}
+#usmap .pk circle{fill:#e5611d;fill-opacity:.72;stroke:#fff;stroke-width:1.5;shape-rendering:geometricPrecision;transition:fill-opacity .15s}
 #usmap .pk,#usmap .tr{cursor:pointer;outline:0}
-#usmap .pk.hot circle,#usmap .pk:focus-visible circle{stroke:#1c2a1f;stroke-width:3;r:12}
+#usmap .pk.hot circle,#usmap .pk:focus-visible circle{stroke:#1c2a1f;stroke-width:3;fill-opacity:1}
 #usmap .tr.hot path,#usmap .tr:focus-visible path{fill:#ff7a2f}
 #usmap .pl5{font:700 14px "Pixelify Sans",sans-serif;fill:#1c2a1f;paint-order:stroke;stroke:#f3f7ea;stroke-width:4px;pointer-events:none}
 #usmap .inl{font:12px "Pixelify Sans",sans-serif;fill:#1c2a1f}
@@ -223,7 +200,9 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
 .mtip .v .n{display:inline;color:#ffb27a;font-size:15px}
 .mleg{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:10px;font-size:14px}
 .mleg .sw{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
-.mleg .sw i{display:inline-block;width:14px;height:14px;border-radius:50%;border:1.5px solid #1c2a1f55}
+.mleg .sw i{display:inline-block;border-radius:50%;background:#e5611d;opacity:.8;border:1.5px solid #fff;box-shadow:0 0 0 1px #1c2a1f33}
+.mleg .sz{display:inline-flex;align-items:flex-end;gap:14px}
+.mleg .sz span{display:inline-flex;flex-direction:column;align-items:center;gap:4px;font-size:13px}
 .mleg .fl i{border-radius:0;width:10px;height:10px;background:#fff;border:2px solid #1c2a1f}
 .tops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:26px;max-width:1100px}
 .topcol{background:#e3f0cf;border:4px solid #1c2a1f;box-shadow:6px 6px 0 #1c2a1f33;padding:14px 16px}
@@ -388,14 +367,8 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
  <div class="wrap">
   <span class="mk">Mile 4</span>
   <h2>Who's on the trail?</h2>
-  <p class="lead3">Meet five hikers. Then see the crowd they come from.</p>
-  <div class="tabs" role="tablist" id="q3tabs">
-   <button role="tab" id="t-people" aria-selected="true" data-v="people">People</button>
-   <button role="tab" id="t-crowd" aria-selected="false" data-v="crowd">Crowd of 100</button>
-  </div>
-  <div id="people" class="people" role="tabpanel"></div>
-  <p class="comp" id="compnote">These five are composite characters built from survey data, not real people. Click one to see the group they stand for.</p>
-  <div id="crowd" role="tabpanel" hidden>
+  <p class="lead3">If every hiker on the trail were one of 100 people, who would they be?</p>
+  <div id="crowd">
    <div class="ctrls">
     <div class="seg" id="seg-grp" aria-label="Group"><button data-g="every" aria-pressed="true">Everyday hikers</button><button data-g="pct" aria-pressed="false">PCT thru-hikers</button></div>
     <div class="seg" id="seg-by" aria-label="Sort by"><button data-b="gender" aria-pressed="true">Gender</button><button data-b="age" aria-pressed="false">Age</button><button data-b="race" aria-pressed="false">Race</button></div>
@@ -423,9 +396,9 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
  <div class="wrap">
   <span class="mk">Mile 5</span>
   <h2>Where do people go?</h2>
-  <p class="lead5">Each dot is one of America's 63 national parks. The darker the dot, the more people visited in 2025. Flags mark the five busiest trails. Hover or tap to explore.</p>
+  <p class="lead5">Each bubble is one of America's 63 national parks. The bigger the bubble, the more people visited in 2025. Flags mark the five busiest trails. Hover or tap to explore.</p>
   <div class="mapbox" id="mapbox">
-   <svg id="usmap" role="img" aria-label="Map of 63 U.S. national parks colored by 2025 visits"></svg>
+   <svg id="usmap" role="img" aria-label="Map of 63 U.S. national parks, bubbles sized by 2025 visits"></svg>
    <div class="mtip" id="mtip" hidden></div>
   </div>
   <div class="mleg" id="mleg"></div>
@@ -456,27 +429,10 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
  </div>
 </section>
 
-<section class="band snow" id="summit" data-name="The summit">
- <div class="wrap sumwrap">
-  <span class="mk">Summary · The summit</span>
-  <h2 class="verdict">Hiking looks young, free and wide open. The data says: not quite.</h2>
-  <p class="sumlead">The boom is real. We hike because we need nature, and almost half of us aren't getting enough of it. But the trail is getting older, it costs more than a pair of shoes, and most of us crowd onto the same few paths.</p>
-  <ol class="lessons">
-   <li><span class="ln">1</span><b>The boom is real</b><span class="bn">+54%</span><p>U.S. searches for "hiking" in 2026 vs 2025, same months. AllTrails passed <span class="n">100 million</span> members.</p></li>
-   <li><span class="ln">2</span><b>It's not just for the young</b><span class="bn">29% → 41%</span><p>Americans 65+ who get outside, in five years. Yet <span class="n">89%</span> of PCT thru-hikers are white.</p></li>
-   <li><span class="ln">3</span><b>We all go to the same places</b><span class="bn">52%</span><p>of national park visits go to just <span class="n">10</span> of the <span class="n">63</span> parks.</p></li>
-   <li><span class="ln">4</span><b>It isn't free</b><span class="bn">$596+</span><p>for a basic day-hike kit. One night out starts at <span class="n">$1,641</span>.</p></li>
-  </ol>
-  <h3 class="rch">The trail so far</h3>
-  <ol class="recap">
-   <li><a href="#m1"><i>Mile 1</i><b>Is it real?</b><span>Yes. Searches hit a 5-year high in June 2026.</span></a></li>
-   <li><a href="#m2"><i>Mile 2</i><b>History</b><span>Two centuries of trails, pushed by books, a film and a pandemic.</span></a></li>
-   <li><a href="#m3"><i>Mile 3</i><b>Why we hike</b><span>For nature. 45% of us get less than 2 hours a week.</span></a></li>
-   <li><a href="#m4"><i>Mile 4</i><b>Who's on the trail</b><span>Half women, getting older, still mostly white.</span></a></li>
-   <li><a href="#m5"><i>Mile 5</i><b>Where they go</b><span>A few famous parks take most of the crowd.</span></a></li>
-   <li><a href="#m6"><i>Mile 6</i><b>Pack your bag</b><span>$596 to $3,213, depending on how far you go.</span></a></li>
-  </ol>
-  <p class="sumclose">So go. <b>Start with what you have, pick a quieter park, and bring someone new.</b></p>
+<section class="band snow" id="summit" data-name="Summary">
+ <div class="wrap sumempty">
+  <span class="mk">Summary</span>
+  <h2>Summary</h2>
  </div>
 </section>
 
@@ -763,21 +719,7 @@ const D={
   race:{cats:[["White",89.2],["Asian",3.5],["Two or more",2.3],["Hispanic",2.1],["Black",0.7],["Other / no answer",2.2]],note:"PCT thru-hikers, 2025 survey of 790 hikers (Halfway Anywhere [11])."}
  }
 };
-const P=[
- {name:"Maya",age:28,line:"Quit her job to walk the Pacific Crest Trail.",fact:"<b class='n'>21.3%</b> of PCT thru-hikers are 25–29, the biggest age group, and <b class='n'>35.8%</b> quit a job to go.",src:"[11]",go:["pct","age","25–29"],hat:"#d6402b",shirt:"#ff7a2f",skin:"#f2c39b",hair:"#6b4423"},
- {name:"Dana",age:46,line:"Hikes every Saturday with a women's hiking club.",fact:"Women are about <b class='n'>half</b> of America's hikers: <b class='n'>31.4 million</b> in 2024.",src:"[3]",go:["every","gender","Female"],hat:"#7b4fa3",shirt:"#3a86c8",skin:"#c98e62",hair:"#2b1d12"},
- {name:"Frank",age:66,line:"Retired at 62 and started hiking.",fact:"Americans 65+ who get outside: <b class='n'>28.8%</b> in 2019 → <b class='n'>41.1%</b> in 2024.",src:"[3]",go:["pct","age","60–70"],hat:"#2f6f3e",shirt:"#ffd34d",skin:"#e8b48a",hair:"#d9d9d9"},
- {name:"Leo",age:10,line:"Hikes with his family on weekends.",fact:"<b class='n'>13.8 million</b> of America's hikers are kids and teens, ages 6–17.",src:"[3]",go:["every","age","6–17"],hat:"#3a86c8",shirt:"#d6402b",skin:"#8d5a3b",hair:"#1c1c1c",kid:true},
- {name:"Ana",age:31,line:"Hikes with friends and posts every summit.",fact:"Hispanic Americans are <b class='n'>14.5%</b> of outdoor participants, up from 13.4%, and hiking is a top activity.",src:"[3]",go:["every","race","Hispanic"],hat:"#ff7a2f",shirt:"#2f6f3e",skin:"#c98e62",hair:"#3b2414"}
-];
-const R=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
-const BIG=["...hhhh...","..hhhhhh..","..rssssr..","...ssss...","....ss....","..cccccc..",".scccccccs",".scccccccs","..cccccc..","..pppppp..","..pp..pp..","..pp..pp..",".kkk..kkk."];
-const KID=["...hhhh...","..hhhhhh..","..rssssr..","...ssss...","..cccccc..",".scccccccs","..cccccc..","..pp..pp..",".kkk..kkk."];
-function avatar(p){const g=p.kid?KID:BIG,c=p.kid?6:8,pal={h:p.hat,r:p.hair,s:p.skin,c:p.shirt,p:"#4a3a2a",k:"#14140f"};
-  return `<svg width="${10*c}" height="${13*c}" viewBox="0 0 ${10*c} ${13*c}" style="shape-rendering:crispEdges" aria-hidden="true">${g.map((row,y)=>[...row].map((ch,x)=>ch==='.'?'':R(x*c,(13-g.length)*c+y*c,c,c,pal[ch])).join('')).join('')}</svg>`}
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const peopleEl=document.getElementById('people');
-peopleEl.innerHTML=P.map((p,i)=>`<button class="pcard" data-i="${i}"><span class="av">${avatar(p)}</span><span class="pn">${esc(p.name)}, ${p.age}</span><span class="pl">${esc(p.line)}</span><span class="pf">${p.fact}</span><span class="ps">See ${p.go[2]} in the crowd →</span></button>`).join('');
 // crowd
 const cw=document.getElementById('cw');
 let seed=9;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
@@ -811,15 +753,12 @@ function layout(){
   document.querySelectorAll('#m4 .def').forEach(d=>d.classList.toggle('on',d.dataset.d===st.g));
 }
 function setSeg(id,attr,val){document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]===val?'true':'false'))}
-function show(view){const c=view==='crowd';document.getElementById('crowd').hidden=!c;peopleEl.hidden=c;document.getElementById('compnote').hidden=c;
-  document.getElementById('t-people').setAttribute('aria-selected',String(!c));document.getElementById('t-crowd').setAttribute('aria-selected',String(c));if(c)requestAnimationFrame(layout)}
-document.getElementById('q3tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.hl=null;show(b.dataset.v)}});
+requestAnimationFrame(layout);
 document.getElementById('seg-grp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.g=b.dataset.g;st.hl=null;setSeg('seg-grp','g',st.g);layout()});
 document.getElementById('seg-by').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.b=b.dataset.b;st.hl=null;setSeg('seg-by','b',st.b);layout()});
-peopleEl.addEventListener('click',e=>{const b=e.target.closest('.pcard');if(!b)return;const p=P[+b.dataset.i];st={g:p.go[0],b:p.go[1],hl:p.go[2]};setSeg('seg-grp','g',st.g);setSeg('seg-by','b',st.b);show('crowd')});
 const sum=document.getElementById('q3sum');
 if('IntersectionObserver' in window){const ioS=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){sum.classList.add('in');ioS.disconnect()}}),{threshold:.35});ioS.observe(sum)}else sum.classList.add('in');
-const roC=new ResizeObserver(()=>{if(!document.getElementById('crowd').hidden)layout()});roC.observe(cw);
+const roC=new ResizeObserver(()=>layout());roC.observe(cw);
 }
 </script>
 
@@ -844,8 +783,9 @@ const FHI=HI.map(([x,y,r])=>poly(sq(x,y,r),[x,y]));
 const land=ll=>(d3.geoContains(F48,ll)&&!d3.geoContains(FMI,ll))||d3.geoContains(FAK,ll)||FHI.some(f=>d3.geoContains(f,ll));
 const TH=[250e3,500e3,1e6,2e6,4e6],COL=['#fde7cf','#fbbf87','#f78f4b','#e5611d','#b8400f','#7a2306'],LAB=['<250K','250K–500K','500K–1M','1M–2M','2M–4M','4M+'];
 const color=v=>COL[TH.filter(t=>v>=t).length];
+const MAXV=Math.max(...PARKS.map(p=>p[4]));
 const ranked=PARKS.slice().sort((a,b)=>b[4]-a[4]);const rank=new Map(ranked.map((p,i)=>[p[0],i+1]));
-const OFF={"Great Smoky Mountains":[9,4,"start"],"Zion":[-9,4,"end"],"Yellowstone":[9,-6,"start"],"Grand Canyon":[0,18,"middle"],"Yosemite":[-9,4,"end"],"Rocky Mountain":[9,4,"start"],"Acadia":[-9,4,"end"],"Grand Teton":[9,14,"start"],"Olympic":[9,-4,"start"],"Glacier":[9,4,"start"]};
+const OFF={"Great Smoky Mountains":[9,4,"start"],"Zion":[-9,4,"end"],"Yellowstone":[9,-6,"start"],"Grand Canyon":[0,18,"middle"],"Yosemite":[0,18,"middle"],"Rocky Mountain":[9,4,"start"],"Acadia":[-9,4,"end"],"Grand Teton":[9,14,"start"],"Olympic":[9,-4,"start"],"Glacier":[9,4,"start"]};
 const box=document.getElementById('mapbox'),svg=document.getElementById('usmap'),tip=document.getElementById('mtip');
 const fmt=n=>n.toLocaleString('en-US');
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
@@ -863,12 +803,12 @@ function draw(){
   const ix=W-Math.max(96,W*.12)-8,iw=Math.max(96,W*.12),ih=Math.max(40,H*.09);
   const INS={"Virgin Islands":[ix,H-2*ih-18],"American Samoa":[ix,H-ih-8]};
   Object.entries(INS).forEach(([k,[x,y]])=>{o+=`<rect x="${x}" y="${y}" width="${iw}" height="${ih}" fill="#f3f7ea" stroke="#8fb27a" stroke-width="2" stroke-dasharray="4 3"/><text class="inl" x="${x+6}" y="${y+14}">${k==="Virgin Islands"?"U.S. Virgin Is.":"American Samoa"}</text>`});
-  const R=Math.max(5,Math.min(9,W/140));
-  const pts=PARKS.slice().sort((a,b)=>a[4]-b[4]).map(p=>{let xy=proj([p[3],p[2]]);if(!xy){const b=INS[p[0]];xy=b?[b[0]+iw/2,b[1]+ih*.65]:null}return xy?{p,xy}:null}).filter(Boolean);
-  pts.forEach(({p,xy})=>{o+=`<g class="pk" tabindex="0" data-k="p:${esc(p[0])}" transform="translate(${xy[0].toFixed(1)},${xy[1].toFixed(1)})"><circle r="${R}" fill="${color(p[4])}"/></g>`});
+  const RMAX=Math.max(18,Math.min(46,W*.036)),rad=v=>Math.max(2.5,RMAX*Math.sqrt(v/MAXV));
+  const pts=PARKS.slice().sort((a,b)=>b[4]-a[4]).map(p=>{let xy=proj([p[3],p[2]]);if(!xy){const b=INS[p[0]];xy=b?[b[0]+iw/2,b[1]+ih*.65]:null}return xy?{p,xy}:null}).filter(Boolean);
+  pts.forEach(({p,xy})=>{o+=`<g class="pk" tabindex="0" data-k="p:${esc(p[0])}" transform="translate(${xy[0].toFixed(1)},${xy[1].toFixed(1)})"><circle r="${rad(p[4]).toFixed(1)}"/></g>`});
   TRAILS.forEach((t,i)=>{const xy=proj([t[3],t[2]]);if(!xy)return;o+=`<g class="tr" tabindex="0" data-k="t:${i}" transform="translate(${xy[0].toFixed(1)},${xy[1].toFixed(1)})"><rect x="-1" y="-16" width="2" height="16" fill="#1c2a1f"/><path d="M1 -16h9l-3 4l3 4h-9z" fill="#ffffff" stroke="#1c2a1f" stroke-width="1.5"/></g>`});
   const nl=W<600?0:10;
-  ranked.slice(0,nl).forEach(p=>{const xy=proj([p[3],p[2]]);if(!xy)return;const [dx,dy,an]=OFF[p[0]]||[9,4,"start"];o+=`<text class="pl5" x="${(xy[0]+dx).toFixed(1)}" y="${(xy[1]+dy).toFixed(1)}" text-anchor="${an}">${esc(p[0])}</text>`});
+  ranked.slice(0,nl).forEach(p=>{const xy=proj([p[3],p[2]]);if(!xy)return;const [dx,dy,an]=OFF[p[0]]||[9,4,"start"],r=rad(p[4]),ox=dx===0?0:Math.sign(dx)*(r+4),oy=dx===0?r+12:dy;o+=`<text class="pl5" x="${(xy[0]+ox).toFixed(1)}" y="${(xy[1]+oy).toFixed(1)}" text-anchor="${an}">${esc(p[0])}</text>`});
   svg.innerHTML=o;
 }
 function show(key,anchor){
@@ -885,9 +825,11 @@ function show(key,anchor){
 const pick=e=>{const m=e.target.closest('.pk,.tr');if(m)show(m.dataset.k,m)};
 svg.addEventListener('pointerover',pick);svg.addEventListener('focusin',pick);svg.addEventListener('click',pick);
 box.addEventListener('pointerleave',()=>{tip.hidden=true;svg.querySelectorAll('.hot').forEach(n=>n.classList.remove('hot'))});
-document.getElementById('mleg').innerHTML='<span>Fewer visitors</span>'+COL.map((c,i)=>`<span class="sw"><i style="background:${c}"></i>${LAB[i]}</span>`).join('')+'<span>More visitors</span><span class="sw fl"><i></i>Top 5 trail</span>';
+function legend(){const W=box.clientWidth||900,RMAX=Math.max(18,Math.min(46,W*.036)),rd=v=>Math.max(2.5,RMAX*Math.sqrt(v/MAXV));
+  document.getElementById('mleg').innerHTML='<span>2025 visits</span><span class="sz">'+[[5e5,'500K'],[2e6,'2M'],[5e6,'5M'],[11.5e6,'11.5M']].map(([v,l])=>{const d=(rd(v)*2).toFixed(0);return `<span><i class="swc" style="display:inline-block;width:${d}px;height:${d}px;border-radius:50%;background:#e5611d;opacity:.75;border:1.5px solid #fff;box-shadow:0 0 0 1px #1c2a1f33"></i>${l}</span>`}).join('')+'</span><span class="sw fl"><i></i>Top 5 trail</span>'}
+legend();new ResizeObserver(legend).observe(box);
 const mx=ranked[0][4];
-document.getElementById('topparks').innerHTML=ranked.slice(0,5).map(p=>`<li data-k="p:${esc(p[0])}" tabindex="0"><span class="rk">${rank.get(p[0])}</span><span class="tn">${esc(p[0])}</span><span class="tb"><i style="width:${(p[4]/mx*100).toFixed(1)}%;background:${color(p[4])}"></i></span><span class="tv">${(p[4]/1e6).toFixed(1)}M</span></li>`).join('');
+document.getElementById('topparks').innerHTML=ranked.slice(0,5).map(p=>`<li data-k="p:${esc(p[0])}" tabindex="0"><span class="rk">${rank.get(p[0])}</span><span class="tn">${esc(p[0])}</span><span class="tb"><i style="width:${(p[4]/mx*100).toFixed(1)}%;background:#e5611d"></i></span><span class="tv">${(p[4]/1e6).toFixed(1)}M</span></li>`).join('');
 document.getElementById('toptrails').innerHTML=TRAILS.map((t,i)=>`<li data-k="t:${i}" tabindex="0"><span class="rk">${i+1}</span><span class="tt"><span class="tn">${esc(t[0])}</span><span class="tloc">${esc(t[1])}</span></span></li>`).join('');
 const fromList=e=>{const li=e.target.closest('li[data-k]');if(!li)return;const m=svg.querySelector(`[data-k="${CSS.escape(li.dataset.k)}"]`);if(m)show(li.dataset.k,m)};
 document.querySelectorAll('#topparks,#toptrails').forEach(l=>{l.addEventListener('pointerover',fromList);l.addEventListener('focusin',fromList)});
