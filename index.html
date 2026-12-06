@@ -267,21 +267,25 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
 .wf{display:block;opacity:.85}
 .wcrowd{position:absolute;inset:0;z-index:1}
 .wm{position:absolute;left:var(--x0);bottom:var(--y0);opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s,left .7s,bottom .7s}
-.wstage.done.line .wm{left:var(--x1);bottom:56%;opacity:0;transform:translateX(-50%);transition:left .7s cubic-bezier(.5,0,.2,1),bottom .7s cubic-bezier(.5,0,.2,1),transform .7s,opacity .25s .85s;transition-delay:0s,0s,0s,.85s!important}
+.wstage.done.line .wm{left:var(--x1);bottom:var(--y1);opacity:0;transform:translateX(-50%);transition:left .7s cubic-bezier(.5,0,.2,1),bottom .7s cubic-bezier(.5,0,.2,1),transform .7s,opacity .25s .85s;transition-delay:0s,0s,0s,.85s!important}
+.wground{transition:opacity .4s}
+.wstage.line .wground{opacity:0}
 .wstage.done.line .wfinal{opacity:0;transform:translate(-50%,-20px);transition:opacity .3s,transform .3s}
-.wline{position:absolute;left:4%;right:4%;bottom:56%;z-index:3;pointer-events:none}
-.wbar{position:relative;height:27px}
-.wrow{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:flex-end}
-.wrow i{display:block;flex:none;width:18px;height:27px;opacity:0;transform:translateY(-8px);transition:opacity .15s,transform .15s}
-.wstage.line .wrow i{opacity:1;transform:none;transition:opacity .25s,transform .25s}
-.wticks{position:absolute;left:0;right:0;top:100%;height:40px}
-.wticks span{position:absolute;top:3px;height:10px;width:3px;background:#1c2a1f;opacity:0;transition:opacity .3s}
-.wticks em{position:absolute;top:16px;transform:translateX(-50%);font:700 15px "Pixelify Sans",sans-serif;font-style:normal;color:#1c2a1f;opacity:0;transition:opacity .3s;white-space:nowrap}
-.wticks em.at{color:#c2410c;font-size:18px;top:14px}
-.wstage.line .wticks span,.wstage.line .wticks em{opacity:1;transition:opacity .4s 1.4s}
-.wcap{position:absolute;left:0;right:0;top:84px;margin:0 auto;max-width:44ch;text-align:center;font-size:clamp(16px,1.5vw,19px);opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
-.wcap span{display:block;margin-top:10px;font:700 clamp(22px,2.6vw,32px)/1.15 "Pixelify Sans",sans-serif}
-.wstage.line .wcap{opacity:1;transform:none;transition:opacity .5s 1.7s,transform .5s 1.7s}
+.wearth{position:absolute;z-index:3;pointer-events:none}
+.globe{position:absolute;inset:0;width:100%;height:100%;shape-rendering:crispEdges;opacity:0;transform:scale(.85);transition:opacity .3s,transform .3s}
+.wstage.line .globe{opacity:1;transform:none;transition:opacity .5s .2s,transform .6s .2s}
+.wring{position:absolute;inset:0}
+.wring i{position:absolute;width:18px;height:27px;opacity:0;transition:opacity .15s}
+.wstage.line .wring i{opacity:1;transition:opacity .2s}
+.wpct{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#fff;opacity:0;transition:opacity .2s;text-shadow:3px 3px 0 #1c2a1f,-2px -2px 0 #1c2a1f,2px -2px 0 #1c2a1f,-2px 2px 0 #1c2a1f}
+.wpct b{display:block;font:700 clamp(44px,7vw,88px)/1 "Pixelify Sans",sans-serif}
+.wpct span{display:block;font:700 clamp(15px,1.6vw,20px) "Pixelify Sans",sans-serif;margin-top:4px}
+.wstage.line .wpct{opacity:1;transition:opacity .4s 1.7s}
+.wtogo{position:absolute;font:700 15px "Pixelify Sans",sans-serif;color:#1c2a1f;white-space:nowrap;opacity:0;transition:opacity .2s}
+.wstage.line .wtogo{opacity:.7;transition:opacity .4s 1.8s}
+.wcap{position:absolute;left:0;right:0;margin:0 auto;padding:0 16px;max-width:60ch;text-align:center;font-size:clamp(15px,1.4vw,18px);z-index:3;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
+.wcap span{display:block;margin-top:8px;font:700 clamp(21px,2.4vw,30px)/1.15 "Pixelify Sans",sans-serif}
+.wstage.line .wcap{opacity:1;transform:none;transition:opacity .5s 1.9s,transform .5s 1.9s}
 .wstage.done .wm{opacity:.9;transform:none}
 .wstage.done .wp{opacity:0;transform:translate(-50%,40px)}
 .wfinal{position:absolute;left:50%;top:36%;transform:translate(-50%,20px);z-index:3;opacity:0;text-align:center;font:700 clamp(26px,3.4vw,40px)/1.15 "Pixelify Sans",sans-serif;background:#e6f4c9e6;padding:14px 22px;border:4px solid #1c2a1f;transition:opacity .5s .4s,transform .5s .4s;width:max-content;max-width:90%}
@@ -292,7 +296,7 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
 .wstep:last-child{height:100svh}
 @media(max-width:899px){.bub{width:min(240px,70vw);bottom:96px}.wp.hi .bub{bottom:96px}.wp.in:not(.cur) .bub{opacity:0;pointer-events:none}.wp.hi .bub::after{display:block}}
 @media(max-width:600px){.wp .fig svg{width:auto;height:58px}.bub{bottom:70px}.wp.hi .bub{bottom:70px}}
-@media(prefers-reduced-motion:reduce){.wp,.bub,.wm,.wfinal,.wrow i,.wcap,.wticks span,.wticks em{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.wp,.bub,.wm,.wfinal,.wring i,.wcap,.globe,.wpct,.wtogo{transition:none!important}}
 /* trail bar */
 .trail{position:fixed;left:0;right:0;bottom:0;height:var(--bar);z-index:10;background:#bfe6ff;border-top:4px solid #14283a}
 .trail svg{position:absolute;inset:0;width:100%;height:100%;shape-rendering:crispEdges}
@@ -373,10 +377,13 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
   <div class="wcrowd" id="wcrowd" aria-hidden="true"></div>
   <div class="wfield" id="wfield"></div>
   <div class="wfinal" id="wfinal"><b class="n">63.4 million</b> hikers. Millions of reasons.<span>So who are they?</span></div>
-  <div class="wline" id="wline" aria-live="polite">
-   <div class="wbar"><div class="wrow" id="wrow"></div><div class="wticks" id="wticks"></div></div>
-   <p class="wcap">Stand all <b class="n">63.4 million</b> hikers shoulder to shoulder, about 18 inches each, and the line runs <b class="n">18,000 miles</b>.<span>That's the whole Appalachian Trail, end to end, <b class="n">8 times</b>.</span></p>
+  <div class="wearth" id="wearth" aria-live="polite">
+   <svg class="globe" id="globe" aria-hidden="true"></svg>
+   <div class="wring" id="wring" aria-hidden="true"></div>
+   <div class="wpct"><b>72%</b><span>around the Earth</span></div>
+   <span class="wtogo" id="wtogo">28% to go</span>
   </div>
+  <p class="wcap" id="wcap">Stand all <b class="n">63.4 million</b> hikers shoulder to shoulder, about 18 inches each, and the line runs <b class="n">18,000 miles</b>.<span>That's <b class="n">72%</b> of the way around the Earth.</span></p>
   <div class="wground"></div>
  </div>
  <div class="steps wsteps" id="wsteps"></div>
@@ -925,13 +932,34 @@ field.innerHTML=PEOPLE.map((p,i)=>{const x=((i+.5)/N*100).toFixed(2);const edge=
   return `<div class="wp${i%2?' hi':''}${edge}" style="left:${x}%"><div class="bub"><span class="wq">“${p.q}”</span><span class="wf">${p.f}</span></div><div class="fig">${spr(BIG,p.p,6)}${p.kid?spr(KID,p.kid,5):''}</div></div>`}).join('');
 let seed=21;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const SH=["#8fd3ff","#ffd34d","#b9e28c","#f2a7c3","#c9b8f0","#f7c58b","#9fe0d0","#ff7a2f"],SK=["#f2c39b","#e8b48a","#c98e62","#8d5a3b","#5c3a24"];
-let ch='';for(let i=0;i<90;i++){const x=(rnd()*96+2).toFixed(1),y=(rnd()*30).toFixed(1);ch+=`<div class="wm" style="--x0:${x}%;--y0:calc(18% + ${y}%);--x1:${(4+i/89*92).toFixed(2)}%;transition-delay:${(rnd()*.9).toFixed(2)}s">${spr(MINI,{h:'#14140f',r:'#14140f',s:SK[Math.floor(rnd()*5)],c:SH[Math.floor(rnd()*8)]},3)}</div>`}
+let ch='';for(let i=0;i<90;i++){const x=(rnd()*96+2).toFixed(1),y=(rnd()*30).toFixed(1);ch+=`<div class="wm" style="--x0:${x}%;--y0:calc(18% + ${y}%);transition-delay:${(rnd()*.9).toFixed(2)}s">${spr(MINI,{h:'#14140f',r:'#14140f',s:SK[Math.floor(rnd()*5)],c:SH[Math.floor(rnd()*8)]},3)}</div>`}
 crowd.innerHTML=ch;
-{const row=document.getElementById('wrow');let rs=7;const rr=()=>(rs=rs*16807%2147483647)/2147483647;
-  const build=()=>{const n=Math.max(20,Math.floor(row.clientWidth/19));if(row.childElementCount===n)return;let o='';
-    for(let i=0;i<n;i++)o+=`<i style="transition-delay:${(.6+i/n*.8).toFixed(2)}s">${spr(MINI,{h:'#14140f',r:'#14140f',s:SK[Math.floor(rr()*5)],c:SH[Math.floor(rr()*8)]},3)}</i>`;row.innerHTML=o};
-  build();new ResizeObserver(build).observe(row)}
-{const L=8.19,t=document.getElementById('wticks');let o=`<em style="left:0">0</em>`;for(let i=1;i<=8;i++){const x=(i/L*100).toFixed(2);o+=`<span style="left:calc(${x}% - 1px)"></span><em${i===8?' class="at"':''} style="left:${x}%">${i===8?'8×':i+'×'}</em>`}t.innerHTML=o}
+{const earth=document.getElementById('wearth'),globe=document.getElementById('globe'),ring=document.getElementById('wring'),cap=document.getElementById('wcap'),togo=document.getElementById('wtogo'),head=stage.querySelector('.whead'),wms=[...crowd.querySelectorAll('.wm')];
+  const F=.72;let rs=7,lastKey='';const rr=()=>(rs=rs*16807%2147483647)/2147483647;
+  const geo=()=>{const W=stage.clientWidth,H=stage.clientHeight;if(!W||!H)return;
+    const top=(head?head.offsetTop+head.offsetHeight:120)+16,capH=W<600?190:150,avail=H-top-capH-24;
+    const r0=Math.max(60,Math.min((avail-64)/2,(W-80)/2,250)),cx=W/2,cy=top+32+r0,S=(r0+34)*2;
+    const key=[W,H,Math.round(r0)].join();if(key===lastKey)return;lastKey=key;
+    Object.assign(earth.style,{left:(cx-S/2)+'px',top:(cy-S/2)+'px',width:S+'px',height:S+'px'});
+    cap.style.top=(cy+r0+40)+'px';
+    const pb=earth.querySelector('.wpct b'),ps=earth.querySelector('.wpct span');pb.style.fontSize=Math.round(Math.min(88,r0*.48))+'px';ps.style.fontSize=Math.round(Math.max(12,Math.min(20,r0*.11)))+'px';
+    // pixel globe
+    const c=S/2,px=6;let g='';
+    for(let y=-r0;y<r0;y+=px)for(let x=-r0;x<r0;x+=px){const d=Math.hypot(x+px/2,y+px/2);if(d>r0)continue;
+      const u=(x+r0)/r0,v=(y+r0)/r0,land=Math.sin(u*4.1+1)+Math.cos(v*3.3-.4)+Math.sin((u+v)*2.7)*.9>1.1;
+      const edge=d>r0-px;g+=`<rect x="${(c+x).toFixed(0)}" y="${(c+y).toFixed(0)}" width="${px}" height="${px}" fill="${edge?'#1c2a1f':land?'#6fb35a':'#5fa8d3'}"/>`}
+    const rr2=r0+14,a0=-Math.PI/2+F*2*Math.PI,a1=-Math.PI/2+2*Math.PI,P=a=>[(c+rr2*Math.cos(a)).toFixed(1),(c+rr2*Math.sin(a)).toFixed(1)];
+    g+=`<path d="M${P(a0)} A${rr2} ${rr2} 0 0 1 ${P(a1-.0001)}" fill="none" stroke="#1c2a1f" stroke-width="3" stroke-dasharray="6 8" opacity=".45" style="shape-rendering:geometricPrecision"/>`;
+    globe.setAttribute('viewBox',`0 0 ${S} ${S}`);globe.innerHTML=g;
+    const am=-Math.PI/2+(F+(1-F)*.72)*2*Math.PI;togo.style.left=(c+(r0+44)*Math.cos(am))+'px';togo.style.top=(c+(r0+44)*Math.sin(am)-8)+'px';togo.style.transform=Math.cos(am)<0?'translateX(-100%)':'none';
+    // ring of hikers, feet on the globe
+    const n=Math.floor(F*2*Math.PI*(r0+13)/15);let o='';rs=7;
+    for(let i=0;i<n;i++){const deg=(i+.5)/n*F*360;o+=`<i style="left:${c-9}px;top:${c-r0-27}px;transform-origin:9px ${r0+27}px;transform:rotate(${deg.toFixed(2)}deg);transition-delay:${(.7+i/n*1).toFixed(2)}s">${spr(MINI,{h:'#14140f',r:'#14140f',s:SK[Math.floor(rr()*5)],c:SH[Math.floor(rr()*8)]},3)}</i>`}
+    ring.innerHTML=o;
+    // crowd targets on the ring (percent of stage)
+    wms.forEach((w,i)=>{const a=-Math.PI/2+(i+.5)/wms.length*F*2*Math.PI,x=cx+(r0+13)*Math.cos(a),y=cy+(r0+13)*Math.sin(a);
+      w.style.setProperty('--x1',(x/W*100).toFixed(2)+'%');w.style.setProperty('--y1',((H-y-13)/H*100).toFixed(2)+'%')})};
+  geo();new ResizeObserver(geo).observe(stage)}
 steps.innerHTML=Array.from({length:N+2},(_,i)=>`<div class="wstep" data-s="${i}"></div>`).join('');
 const wps=[...field.querySelectorAll('.wp')];
 function set(k){wps.forEach((w,i)=>{w.classList.toggle('in',i<=k&&k<N);w.classList.toggle('cur',i===k)});
