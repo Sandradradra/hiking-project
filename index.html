@@ -282,8 +282,6 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
 .wpct b{display:block;font:700 clamp(44px,7vw,88px)/1 "JetBrains Mono",ui-monospace,monospace}
 .wpct span{display:block;font:700 clamp(15px,1.6vw,20px) "JetBrains Mono",ui-monospace,monospace;margin-top:4px}
 .wstage.line .wpct{opacity:1;transition:opacity .4s 1.7s}
-.wtogo{position:absolute;font:700 15px "JetBrains Mono",ui-monospace,monospace;color:#1c2a1f;white-space:nowrap;opacity:0;transition:opacity .2s}
-.wstage.line .wtogo{opacity:.7;transition:opacity .4s 1.8s}
 .wcap{position:absolute;left:0;right:0;margin:0 auto;padding:0 16px;max-width:60ch;text-align:center;font-size:clamp(15px,1.4vw,18px);z-index:3;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
 .wcap span{display:block;margin-top:8px;font:700 clamp(21px,2.4vw,30px)/1.15 "JetBrains Mono",ui-monospace,monospace}
 .wstage.line .wcap{opacity:1;transform:none;transition:opacity .5s 1.9s,transform .5s 1.9s}
@@ -297,7 +295,7 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
 .wstep:last-child{height:100svh}
 @media(max-width:899px){.bub{width:min(240px,70vw);bottom:96px}.wp.hi .bub{bottom:96px}.wp.in:not(.cur) .bub{opacity:0;pointer-events:none}.wp.hi .bub::after{display:block}}
 @media(max-width:600px){.wp .fig svg{width:auto;height:58px}.bub{bottom:70px}.wp.hi .bub{bottom:70px}}
-@media(prefers-reduced-motion:reduce){.wp,.bub,.wm,.wfinal,.wring i,.wcap,.globe,.wpct,.wtogo{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.wp,.bub,.wm,.wfinal,.wring i,.wcap,.globe,.wpct{transition:none!important}}
 /* trail bar */
 .trail{position:fixed;left:0;right:0;bottom:0;height:var(--bar);z-index:10;background:#bfe6ff;border-top:4px solid #14283a}
 .trail svg{position:absolute;inset:0;width:100%;height:100%;shape-rendering:crispEdges}
@@ -382,7 +380,6 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
    <svg class="globe" id="globe" aria-hidden="true"></svg>
    <div class="wring" id="wring" aria-hidden="true"></div>
    <div class="wpct"><b>72%</b><span>around the Earth</span></div>
-   <span class="wtogo" id="wtogo">28% to go</span>
   </div>
   <p class="wcap" id="wcap">Stand all <b class="n">63.4 million</b> hikers shoulder to shoulder, about 18 inches each, and the line runs <b class="n">18,000 miles</b>.<span>That's <b class="n">72%</b> of the way around the Earth.</span></p>
   <div class="wground"></div>
@@ -935,7 +932,7 @@ let seed=21;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const SH=["#8fd3ff","#ffd34d","#b9e28c","#f2a7c3","#c9b8f0","#f7c58b","#9fe0d0","#ff7a2f"],SK=["#f2c39b","#e8b48a","#c98e62","#8d5a3b","#5c3a24"];
 let ch='';for(let i=0;i<90;i++){const x=(rnd()*96+2).toFixed(1),y=(rnd()*30).toFixed(1);ch+=`<div class="wm" style="--x0:${x}%;--y0:calc(18% + ${y}%);transition-delay:${(rnd()*.9).toFixed(2)}s">${spr(MINI,{h:'#14140f',r:'#14140f',s:SK[Math.floor(rnd()*5)],c:SH[Math.floor(rnd()*8)]},3)}</div>`}
 crowd.innerHTML=ch;
-{const earth=document.getElementById('wearth'),globe=document.getElementById('globe'),ring=document.getElementById('wring'),cap=document.getElementById('wcap'),togo=document.getElementById('wtogo'),head=stage.querySelector('.whead'),wms=[...crowd.querySelectorAll('.wm')];
+{const earth=document.getElementById('wearth'),globe=document.getElementById('globe'),ring=document.getElementById('wring'),cap=document.getElementById('wcap'),head=stage.querySelector('.whead'),wms=[...crowd.querySelectorAll('.wm')];
   const F=.72;let rs=7,lastKey='';const rr=()=>(rs=rs*16807%2147483647)/2147483647;
   const geo=()=>{const W=stage.clientWidth,H=stage.clientHeight;if(!W||!H)return;
     const top=(head?head.offsetTop+head.offsetHeight:120)+16,capH=W<600?190:150,avail=H-top-capH-24;
@@ -952,7 +949,6 @@ crowd.innerHTML=ch;
     const rr2=r0+14,a0=-Math.PI/2+F*2*Math.PI,a1=-Math.PI/2+2*Math.PI,P=a=>[(c+rr2*Math.cos(a)).toFixed(1),(c+rr2*Math.sin(a)).toFixed(1)];
     g+=`<path d="M${P(a0)} A${rr2} ${rr2} 0 0 1 ${P(a1-.0001)}" fill="none" stroke="#1c2a1f" stroke-width="3" stroke-dasharray="6 8" opacity=".45" style="shape-rendering:geometricPrecision"/>`;
     globe.setAttribute('viewBox',`0 0 ${S} ${S}`);globe.innerHTML=g;
-    const am=-Math.PI/2+(F+(1-F)*.72)*2*Math.PI;togo.style.left=(c+(r0+44)*Math.cos(am))+'px';togo.style.top=(c+(r0+44)*Math.sin(am)-8)+'px';togo.style.transform=Math.cos(am)<0?'translateX(-100%)':'none';
     // ring of hikers, feet on the globe
     const n=Math.floor(F*2*Math.PI*(r0+13)/15);let o='';rs=7;
     for(let i=0;i<n;i++){const deg=(i+.5)/n*F*360;o+=`<i style="left:${c-9}px;top:${c-r0-27}px;transform-origin:9px ${r0+27}px;transform:rotate(${deg.toFixed(2)}deg);transition-delay:${(.7+i/n*1).toFixed(2)}s">${spr(MINI,{h:'#14140f',r:'#14140f',s:SK[Math.floor(rr()*5)],c:SH[Math.floor(rr()*8)]},3)}</i>`}
