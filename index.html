@@ -78,6 +78,24 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
 .res{list-style:none;padding:0;margin:0;font-size:18px;display:grid;gap:10px}
 .res li::before{content:"▸ ";color:#ffb27a}
 .res a{color:#e4ecf7}
+/* hikers per year */
+.hk1t{font-size:clamp(26px,3vw,38px);margin-bottom:8px}
+.hk1t span{color:#c2410c}
+.hk1s{margin:0 0 26px;max-width:60ch}
+.hkbars{display:flex;align-items:flex-end;gap:clamp(3px,.6vw,8px);height:clamp(240px,40vh,360px);border-bottom:3px solid var(--sink);position:relative;padding-top:34px}
+.hkc{flex:1;display:flex;flex-direction:column-reverse;gap:2px;position:relative;height:100%;justify-content:flex-start}
+.hkc i{display:block;flex:none;height:calc((100% - 34px - 62px)/32);min-height:4px;background:#5aa042;opacity:0;transform:translateY(-6px);transition:opacity .15s,transform .15s}
+.hkc.hot i{background:#ff7a2f}
+.hkc.last i{background:#2f6f3e}
+.hk1.on .hkc i{opacity:1;transform:none}
+.hkc b{position:absolute;left:50%;transform:translateX(-50%);font-size:clamp(12px,1.2vw,16px);white-space:nowrap;opacity:0;transition:opacity .3s}
+.hk1.on .hkc b{opacity:1;transition-delay:1.4s}
+.hkc em{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);font-style:normal;font-size:clamp(11px,1vw,14px)}
+@media(max-width:600px){.hkc:nth-child(even):not(.last) em{visibility:hidden}}
+.hknotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:14px;margin-top:46px}
+.hknotes p{margin:0;background:var(--card);border:3px solid var(--sink);padding:12px 14px;font-size:15px}
+.hknotes .n{display:block;margin-bottom:4px}
+@media(prefers-reduced-motion:reduce){.hkc i,.hkc b{transition:none!important}}
 /* age chart */
 .agep{margin-top:56px;border-top:4px dashed #eef6e455;padding-top:36px}
 .agep h3{font-size:clamp(24px,2.8vw,34px);color:#eef6e4;margin-bottom:8px}
@@ -386,6 +404,19 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
  </div>
 </section>
 
+<section class="band forest nofl" id="m1b" data-name="Is it real?">
+ <div class="wrap hk1">
+  <h3 class="hk1t">Not just searching. <span>Actually hiking.</span></h3>
+  <p class="hk1s">Americans who went hiking at least once that year. Each square is <b class="n">2 million</b> hikers.</p>
+  <div class="hkbars" id="hkbars" role="img" aria-label="U.S. hiking participants rose from 32.5 million in 2010 to 63.6 million in 2025"></div>
+  <div class="hknotes">
+   <p><b class="n">32.5M → 63.6M</b> Nearly doubled since 2010.</p>
+   <p><b class="n">+8.1M</b> The biggest jump came in 2020, the first pandemic year.</p>
+   <p><b class="n">No drop after</b> The number kept rising every year after 2020.</p>
+  </div>
+ </div>
+</section>
+
 <section class="band meadow hist" id="m2" data-name="History of hiking">
  <div class="hwrap" id="hwrap">
   <div class="hstage" id="hstage">
@@ -572,7 +603,7 @@ const g3=document.getElementById('g3'+'00');if(g3)g3.innerHTML=Array.from({lengt
 
 /* trail bar */
 const bar=document.getElementById('trail'),ts=document.getElementById('tsvg'),read=document.getElementById('read');
-const secs=[...document.querySelectorAll('section.band')];
+const secs=[...document.querySelectorAll('section.band:not(.nofl)')];
 const elev=t=>.06+.86*Math.pow(t,1.15)+.07*Math.sin(t*21)*(1-t);
 const hiker=[["..hhh...",".hhhhh..","..sss...","..ss....","bbccc...","bbcccs..","bbccc...","..ppp...","..p.p...",".pp..p..",".k...k..","kk...kk."],
              ["..hhh...",".hhhhh..","..sss...","..ss....","bbccc...","bbcccs..","bbccc...","..ppp...","..pp....","..pp....","..kk....","..kkk..."]];
@@ -1025,6 +1056,17 @@ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=o;
 const A=[[2018,6.5],[2024,11.6],[2025,14.3]];
 document.getElementById('a60').innerHTML=A.map(([t,v])=>`<div><b>${v}%</b><i style="--h:${(v/16*100).toFixed(1)}%"></i><span>${t}</span></div>`).join('');
 new IntersectionObserver((es,ob)=>es.forEach(e=>{if(e.isIntersecting){panel.classList.add('on');ob.disconnect()}}),{threshold:.35}).observe(panel);
+}
+</script>
+<script>
+{
+const D=[[2010,32.53],[2011,33.49],[2012,34.52],[2013,34.38],[2014,36.22],[2015,37.23],[2016,42.13],[2017,44.9],[2018,47.86],[2019,49.7],[2020,57.81],[2021,58.7],[2022,59.6],[2023,61.44],[2024,63.43],[2025,63.56]];
+const box=document.getElementById('hkbars'),wrap=box.closest('.hk1');
+box.innerHTML=D.map(([y,v],k)=>{const n=Math.round(v/2),cls=y===2020?' hot':k===D.length-1?' last':'';let s='';
+  for(let i=0;i<n;i++)s+=`<i style="transition-delay:${(k*.06+i*.025).toFixed(3)}s"></i>`;
+  const lab=(k===0||y===2020||k===D.length-1)?`<b style="bottom:calc(${n}*((100% - 34px - 62px)/32 + 2px) + 6px)">${v.toFixed(1)}M</b>`:'';
+  return `<div class="hkc${cls}">${s}${lab}<em>${k===0||k===D.length-1?y:"'"+String(y).slice(2)}</em></div>`}).join('');
+new IntersectionObserver((es,ob)=>es.forEach(e=>{if(e.isIntersecting){wrap.classList.add('on');ob.disconnect()}}),{threshold:.3}).observe(box);
 }
 </script>
 </body>
