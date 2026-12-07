@@ -75,7 +75,10 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
 .verdict{font-size:clamp(34px,5vw,60px);max-width:18ch;margin-bottom:22px}
 .take{counter-reset:t;list-style:none;padding:0;margin:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
 .take li{background:var(--card);border:3px solid var(--sink);padding:12px}
-.res{list-style:none;padding:0;margin:0;font-size:18px;display:grid;gap:10px}
+.resg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26em),1fr));gap:30px 44px}
+.resg h3{font-size:18px;color:#ffb27a;margin:0 0 10px}
+.res{list-style:none;padding:0;margin:0;font-size:15px;line-height:1.4;display:grid;gap:8px}
+.res .rp{opacity:.75}
 .res li::before{content:"▸ ";color:#ffb27a}
 .res a{color:#e4ecf7}
 /* hikers per year */
@@ -409,11 +412,6 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
   <h3 class="hk1t">Not just searching. <span>Actually hiking.</span></h3>
   <p class="hk1s">Americans who went hiking at least once that year. Each square is <b class="n">2 million</b> hikers.</p>
   <div class="hkbars" id="hkbars" role="img" aria-label="U.S. hiking participants rose from 32.5 million in 2010 to 63.6 million in 2025"></div>
-  <div class="hknotes">
-   <p><b class="n">32.5M → 63.6M</b> Nearly doubled since 2010.</p>
-   <p><b class="n">+8.1M</b> The biggest jump came in 2020, the first pandemic year.</p>
-   <p><b class="n">No drop after</b> The number kept rising every year after 2020.</p>
-  </div>
  </div>
 </section>
 
@@ -436,7 +434,6 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
   <div class="whead"><span class="mk">Mile 3</span><h2>Why do people hike?</h2></div>
   <div class="wcrowd" id="wcrowd" aria-hidden="true"></div>
   <div class="wfield" id="wfield"></div>
-  <div class="wfinal" id="wfinal"><b class="n">63.4 million</b> hikers. Millions of reasons.<span>So who are they?</span></div>
   <div class="wearth" id="wearth" aria-live="polite">
    <svg class="globe" id="globe" aria-hidden="true"></svg>
    <div class="wring" id="wring" aria-hidden="true"></div>
@@ -527,16 +524,50 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
  <div class="wrap">
   <span class="mk">Camp · resources</span>
   <h2 style="margin-bottom:22px">Resources</h2>
-  <ul class="res">
-   <li><a href="https://trends.google.com/trends/explore?date=today%205-y&amp;geo=US&amp;q=hiking">Google Trends</a></li>
-   <li><a href="https://www.alltrails.com/press">AllTrails</a></li>
-   <li><a href="https://www.nps.gov/subjects/socialscience/visitor-use-statistics-dashboard.htm">National Park Service</a></li>
-   <li><a href="https://appalachiantrail.org/">Appalachian Trail Conservancy</a> and <a href="https://www.pcta.org/">Pacific Crest Trail Association</a></li>
-   <li><a href="https://www.halfwayanywhere.com/trails/pacific-crest-trail/pct-hiker-survey-2025/">Halfway Anywhere</a></li>
-   <li><a href="https://outdoorindustry.org/reports/">Outdoor Industry Association</a></li>
-   <li>Research: <a href="https://js.sagamorepub.com/jpra/article/view/9176">Wilcer et al. 2019, day-hiker motivations</a>; <a href="https://www.sciencedaily.com/releases/2019/06/190613095227.htm">White et al. 2019, 120 minutes in nature</a>; <a href="https://www.rei.com/blog/?p=202941">American Nature &amp; Health Survey</a></li>
-   <li><a href="https://en.wikipedia.org/wiki/List_of_national_parks_of_the_United_States">Wikipedia</a> (national parks list and hiking history)</li>
-  </ul>
+  <div class="resg">
+   <div><h3>Mile 1 · Is it real?</h3><ul class="res">
+    <li><span class="rp">Google Trends.</span> <a href="https://trends.google.com/trends/explore?date=today%205-y&amp;geo=US&amp;q=hiking">“hiking”, United States, past 5 years (downloaded Nov 30, 2026)</a></li>
+    <li><span class="rp">Statista / Outdoor Industry Association.</span> <a href="https://www.statista.com/statistics/191240/participants-in-hiking-in-the-us-since-2006/">Number of hiking participants in the U.S., 2010–2025</a></li>
+    <li><span class="rp">AllTrails.</span> <a href="https://www.alltrails.com/press/alltrails-community-reaches-100-million-members">AllTrails community reaches 100 million members (Aug 25, 2026)</a></li>
+    <li><span class="rp">Google Blog.</span> <a href="https://blog.google/products-and-platforms/products/search/touch-grass-trends/">Touch grass search trends (Jul 28, 2026)</a></li>
+    <li><span class="rp">Google Blog.</span> <a href="https://blog.google/products-and-platforms/products/maps/national-parks-week-2026/">National Parks Week 2026 (Aug 24, 2026)</a></li>
+    <li><span class="rp">Newsweek.</span> <a href="https://www.newsweek.com/googles-search-data-tells-an-unexpected-story-about-america-opinion-12269749">Google's search data tells an unexpected story about America (Aug 3, 2026)</a></li>
+   </ul></div>
+   <div><h3>Mile 2 · History of hiking</h3><ul class="res">
+    <li><span class="rp">Wikipedia.</span> <a href="https://en.wikipedia.org/wiki/National_Trails_System">Hiking history entries: Crawford Path, Appalachian Trail, Pacific Crest Trail, National Trails System Act</a></li>
+    <li><span class="rp">Wikipedia.</span> <a href="https://en.wikipedia.org/wiki/Wild_(memoir)">Wild (memoir) and Wild (2014 film)</a></li>
+    <li><span class="rp">Global News / Associated Press.</span> <a href="https://globalnews.ca/news/1783089/hikers-flock-to-pacific-crest-trail-thanks-to-wild">Hikers flock to the PCT after ‘Wild’ (2015)</a></li>
+    <li><span class="rp">Backpacker.</span> <a href="https://www.backpacker.com/news-and-events/news/wild-came-out-10-years-ago-and-since-then-the-pacific-crest-trail-has-exploded/">‘Wild’ came out 10 years ago: PCT growth since</a></li>
+    <li><span class="rp">Pacific Crest Trail Association.</span> <a href="https://www.pcta.org/wp-content/uploads/2012/07/PCTA-2015-Year-end-Program-Review.pdf">2015 Year-End Program Review (permits)</a></li>
+    <li><span class="rp">Outside.</span> <a href="https://www.outsideonline.com/outdoor-adventure/hiking-and-backpacking/pacific-crest-trail-permit-changes/">Pacific Crest Trail permit changes</a></li>
+    <li><span class="rp">SGB Media.</span> <a href="https://sgbonline.com/?p=215306">OIA 2020 topline: 8.1 million more Americans hiked in 2020</a></li>
+   </ul></div>
+   <div><h3>Mile 3 · Why people hike</h3><ul class="res">
+    <li><span class="rp">Wilcer et al., Journal of Park and Recreation Administration.</span> <a href="https://js.sagamorepub.com/jpra/article/view/9176">Day-hiker motivations, First Day Hikes survey (2019)</a></li>
+    <li><span class="rp">ScienceDaily / White et al., Scientific Reports.</span> <a href="https://www.sciencedaily.com/releases/2019/06/190613095227.htm">120 minutes a week in nature and health (2019)</a></li>
+    <li><span class="rp">REI.</span> <a href="https://www.rei.com/blog/?p=202941">American Nature &amp; Health Survey</a></li>
+    <li><span class="rp">Business Insider via AOL.</span> <a href="https://www.aol.com/articles/walk-dont-run-latest-workout-200201548.html">“Walk, don't run” (Dec 2025): Strava hiking clubs</a></li>
+    <li><span class="rp">Outdoor Industry Association.</span> <a href="https://outdoorindustry.org/2026-hiking-report/">2026 Hiking Report: 63.4 million hikers in 2024</a></li>
+    <li><span class="rp">NASA.</span> <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html">Earth Fact Sheet (Earth's circumference)</a></li>
+   </ul></div>
+   <div><h3>Mile 4 · Who's on the trail</h3><ul class="res">
+    <li><span class="rp">Outdoor Industry Association.</span> <a href="https://material-civet.files.svdcdn.com/production/images/documents/2025-OIA_Participation_Trends_Full_Report_2025-12-15-211912_fchj.pdf">2025 Outdoor Participation Trends Report</a></li>
+    <li><span class="rp">Halfway Anywhere.</span> <a href="https://www.halfwayanywhere.com/trails/pacific-crest-trail/pct-hiker-survey-2025/">PCT Hiker Survey 2025</a></li>
+    <li><span class="rp">Halfway Anywhere.</span> <a href="https://www.halfwayanywhere.com/trails/pacific-crest-trail/pct-hiker-survey-2024/">PCT Hiker Survey 2024</a></li>
+    <li><span class="rp">Halfway Anywhere.</span> <a href="https://www.halfwayanywhere.com/trails/pacific-crest-trail/pct-thru-hiker-survey-2018/">PCT Thru-Hiker Survey 2018</a></li>
+    <li><span class="rp">Backpacker.</span> <a href="https://www.backpacker.com/trips/long-trails/pacific-crest-trail/trends-2024-pct-survey/">PCT survey trends, incl. 2013 average age</a></li>
+   </ul></div>
+   <div><h3>Mile 5 · Where they go</h3><ul class="res">
+    <li><span class="rp">National Park Service.</span> <a href="https://www.nps.gov/orgs/1207/03-13-26-2025-visitation-statsitics.htm">2025 visitation statistics (Mar 13, 2026)</a></li>
+    <li><span class="rp">Wikipedia.</span> <a href="https://en.wikipedia.org/wiki/List_of_national_parks_of_the_United_States">List of national parks of the United States (2025 visits, locations)</a></li>
+    <li><span class="rp">Mental Floss.</span> <a href="https://www.mentalfloss.com/geography/wanderlust/busiest-hiking-trails-in-us">The busiest hiking trails in the U.S., per AllTrails (May 2025)</a></li>
+   </ul></div>
+   <div><h3>Mile 6 · Pack your bag</h3><ul class="res">
+    <li><span class="rp">Advnture.</span> <a href="https://advnture.com/features/hiking-costs">How much does hiking cost, really?</a></li>
+    <li><span class="rp">Matador Network.</span> <a href="https://matadornetwork.com/read/ultimate-summer-backpacking-gear-guide-newbies/">The ultimate summer backpacking gear guide (Apr 2026)</a></li>
+    <li><span class="rp">Halfway Anywhere.</span> <a href="https://www.halfwayanywhere.com/trails/pacific-crest-trail/2026-pct-gear-guide/">2026 PCT Gear Guide</a></li>
+   </ul></div>
+  </div>
  </div>
 </section>
 
@@ -987,7 +1018,7 @@ const BIG=["...hhhh...","..hhhhhh..","..rssssr..","...ssss...","....ss....","..c
 const KID=["...hhhh...","..hhhhhh..","..rssssr..","...ssss...","..cccccc..",".scccccccs","..cccccc..","..pp..pp..",".kkk..kkk."];
 const MINI=["..hh..",".hhhh.","..ss..",".cccc.","sccccs",".cccc.",".pppp.",".p..p.",".k..k."];
 const spr=(g,pal,c)=>`<svg width="${g[0].length*c}" height="${g.length*c}" style="shape-rendering:crispEdges">${g.map((row,y)=>[...row].map((ch,x)=>ch==='.'?'':`<rect x="${x*c}" y="${y*c}" width="${c}" height="${c}" fill="${({h:pal.h,r:pal.r,s:pal.s,c:pal.c,p:'#4a3a2a',k:'#14140f'})[ch]}"/>`).join('')).join('')}</svg>`;
-const field=document.getElementById('wfield'),crowd=document.getElementById('wcrowd'),steps=document.getElementById('wsteps'),final=document.getElementById('wfinal'),stage=document.getElementById('wstage');
+const field=document.getElementById('wfield'),crowd=document.getElementById('wcrowd'),steps=document.getElementById('wsteps'),stage=document.getElementById('wstage');
 const N=PEOPLE.length;
 field.innerHTML=PEOPLE.map((p,i)=>{const x=((i+.5)/N*100).toFixed(2);const edge=i===0?' l':i===N-1?' r':'';
   return `<div class="wp${i%2?' hi':''}${edge}" style="left:${x}%"><div class="bub"><span class="wq">“${p.q}”</span><span class="wf">${p.f}</span></div><div class="fig">${spr(BIG,p.p,6)}${p.kid?spr(KID,p.kid,5):''}</div></div>`}).join('');
@@ -1020,10 +1051,10 @@ crowd.innerHTML=ch;
     wms.forEach((w,i)=>{const a=-Math.PI/2+(i+.5)/wms.length*F*2*Math.PI,x=cx+(r0+13)*Math.cos(a),y=cy+(r0+13)*Math.sin(a);
       w.style.setProperty('--x1',(x/W*100).toFixed(2)+'%');w.style.setProperty('--y1',((H-y-13)/H*100).toFixed(2)+'%')})};
   geo();new ResizeObserver(geo).observe(stage)}
-steps.innerHTML=Array.from({length:N+2},(_,i)=>`<div class="wstep" data-s="${i}"></div>`).join('');
+steps.innerHTML=Array.from({length:N+1},(_,i)=>`<div class="wstep" data-s="${i}"></div>`).join('');
 const wps=[...field.querySelectorAll('.wp')];
 function set(k){wps.forEach((w,i)=>{w.classList.toggle('in',i<=k&&k<N);w.classList.toggle('cur',i===k)});
-  const done=k>=N;stage.classList.toggle('done',done);stage.classList.toggle('line',k>=N+1)}
+  const done=k>=N;stage.classList.toggle('done',done);stage.classList.toggle('line',k>=N)}
 set(-1);
 const ioW=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)set(+e.target.dataset.s)}),{rootMargin:'-45% 0px -50% 0px'});
 steps.querySelectorAll('.wstep').forEach(s=>ioW.observe(s));
