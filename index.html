@@ -370,6 +370,24 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
 .ptotal p{margin:0;flex:1;min-width:220px;font-size:15px}
 @media(max-width:639px){.pn6{transform:translate(-50%,-50%);font-size:13px;max-width:none;padding:7px 6px}.pn6 .ic{width:18px;height:18px;margin-right:5px}}
 @media(prefers-reduced-motion:reduce){.pn6.pop,.br.grow{animation:none}}
+.pay{margin-top:34px;max-width:1100px}
+.pay h3{font-size:clamp(22px,2.6vw,30px);margin-bottom:8px}
+.paysub{font-size:15px;margin-bottom:16px}
+.prow{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr) 4.2em;align-items:center;gap:14px;padding:10px 0;border-top:3px dashed #14283a33}
+.pl{display:flex;align-items:center;gap:12px;font-size:13px;line-height:1.25}
+.pl b{display:block;font-size:18px}
+.pic{width:40px;height:40px;flex:none;shape-rendering:crispEdges}
+.pbar{position:relative;height:26px;background:#fff;border:3px solid #14283a}
+.pbar i{position:absolute;left:0;top:0;bottom:0;background:#e8590c;transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.pay.on .pbar i{transform:scaleX(1)}
+.pay.on .prow:nth-of-type(2) .pbar i{transition-delay:.15s}
+.pay.on .prow:nth-of-type(3) .pbar i{transition-delay:.3s}
+.pbar em{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;font-weight:700;color:#2f6f3e}
+.pv{font-size:clamp(20px,2.4vw,28px);text-align:right;color:#e8590c}
+.paynote{margin-top:14px;padding:12px 16px;border:4px solid #14283a;background:#fff;box-shadow:6px 6px 0 #14283a33;max-width:none;font-size:16px}
+.paynote span{display:block;font-size:13px;opacity:.7;margin-top:6px}
+@media(max-width:639px){.prow{grid-template-columns:minmax(0,1fr) 3.6em;gap:6px 10px}.pbar{grid-column:1/-1;grid-row:2}.pv{grid-row:1;grid-column:2}}
+@media(prefers-reduced-motion:reduce){.pbar i{transition:none}}
 .why{padding:0}
 .wstage{position:sticky;top:0;height:calc(100svh - var(--bar));overflow:hidden}
 .whead{position:absolute;left:max(5vw,16px);top:clamp(20px,5vh,52px);z-index:3}
@@ -596,6 +614,14 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
   <div class="ptotal">
    <span class="plab">Total</span><b class="pnum" id="pnum">$596 – $2,185</b>
   </div>
+  <div class="pay">
+   <h3>Pay once, or pay every time?</h3>
+   <p class="paysub">The gear is a one-time cost. After that, most trails are free. Many other sports charge you every time you go.</p>
+   <div class="prow"><div class="pl"><svg class="pic" viewBox="0 0 10 10" aria-hidden="true"><rect x="2" y="1" width="1" height="1" fill="#8a5a2b"/><rect x="3" y="1" width="1" height="1" fill="#8a5a2b"/><rect x="2" y="2" width="1" height="1" fill="#8a5a2b"/><rect x="3" y="2" width="1" height="1" fill="#8a5a2b"/><rect x="2" y="3" width="1" height="1" fill="#8a5a2b"/><rect x="3" y="3" width="1" height="1" fill="#8a5a2b"/><rect x="2" y="4" width="1" height="1" fill="#8a5a2b"/><rect x="3" y="4" width="1" height="1" fill="#8a5a2b"/><rect x="4" y="4" width="1" height="1" fill="#8a5a2b"/><rect x="2" y="5" width="1" height="1" fill="#8a5a2b"/><rect x="3" y="5" width="1" height="1" fill="#8a5a2b"/><rect x="4" y="5" width="1" height="1" fill="#8a5a2b"/><rect x="5" y="5" width="1" height="1" fill="#8a5a2b"/><rect x="6" y="5" width="1" height="1" fill="#8a5a2b"/><rect x="7" y="5" width="1" height="1" fill="#8a5a2b"/><rect x="1" y="6" width="1" height="1" fill="#8a5a2b"/><rect x="2" y="6" width="1" height="1" fill="#8a5a2b"/><rect x="3" y="6" width="1" height="1" fill="#8a5a2b"/><rect x="4" y="6" width="1" height="1" fill="#8a5a2b"/><rect x="5" y="6" width="1" height="1" fill="#8a5a2b"/><rect x="6" y="6" width="1" height="1" fill="#8a5a2b"/><rect x="7" y="6" width="1" height="1" fill="#8a5a2b"/><rect x="8" y="6" width="1" height="1" fill="#8a5a2b"/><rect x="1" y="7" width="1" height="1" fill="#14283a"/><rect x="2" y="7" width="1" height="1" fill="#14283a"/><rect x="3" y="7" width="1" height="1" fill="#14283a"/><rect x="4" y="7" width="1" height="1" fill="#14283a"/><rect x="5" y="7" width="1" height="1" fill="#14283a"/><rect x="6" y="7" width="1" height="1" fill="#14283a"/><rect x="7" y="7" width="1" height="1" fill="#14283a"/><rect x="8" y="7" width="1" height="1" fill="#14283a"/></svg><span><b>Hiking</b>one hike, most trails</span></div><div class="pbar"><i style="width:0"></i><em>free</em></div><b class="pv n">$0</b></div>
+   <div class="prow"><div class="pl"><svg class="pic" viewBox="0 0 10 10" aria-hidden="true"><rect x="3" y="0" width="1" height="1" fill="#d6402b"/><rect x="3" y="1" width="1" height="1" fill="#d6402b"/><rect x="4" y="1" width="1" height="1" fill="#d6402b"/><rect x="5" y="1" width="1" height="1" fill="#d6402b"/><rect x="3" y="2" width="1" height="1" fill="#d6402b"/><rect x="4" y="2" width="1" height="1" fill="#d6402b"/><rect x="5" y="2" width="1" height="1" fill="#d6402b"/><rect x="6" y="2" width="1" height="1" fill="#d6402b"/><rect x="7" y="2" width="1" height="1" fill="#d6402b"/><rect x="3" y="3" width="1" height="1" fill="#d6402b"/><rect x="4" y="3" width="1" height="1" fill="#d6402b"/><rect x="5" y="3" width="1" height="1" fill="#d6402b"/><rect x="3" y="4" width="1" height="1" fill="#14283a"/><rect x="3" y="5" width="1" height="1" fill="#14283a"/><rect x="3" y="6" width="1" height="1" fill="#14283a"/><rect x="3" y="7" width="1" height="1" fill="#14283a"/><rect x="1" y="8" width="1" height="1" fill="#5a9e3a"/><rect x="2" y="8" width="1" height="1" fill="#5a9e3a"/><rect x="3" y="8" width="1" height="1" fill="#5a9e3a"/><rect x="4" y="8" width="1" height="1" fill="#5a9e3a"/><rect x="5" y="8" width="1" height="1" fill="#5a9e3a"/><rect x="6" y="8" width="1" height="1" fill="#5a9e3a"/><rect x="7" y="8" width="1" height="1" fill="#5a9e3a"/><rect x="0" y="9" width="1" height="1" fill="#5a9e3a"/><rect x="1" y="9" width="1" height="1" fill="#5a9e3a"/><rect x="2" y="9" width="1" height="1" fill="#5a9e3a"/><rect x="3" y="9" width="1" height="1" fill="#5a9e3a"/><rect x="4" y="9" width="1" height="1" fill="#5a9e3a"/><rect x="5" y="9" width="1" height="1" fill="#5a9e3a"/><rect x="6" y="9" width="1" height="1" fill="#5a9e3a"/><rect x="7" y="9" width="1" height="1" fill="#5a9e3a"/><rect x="8" y="9" width="1" height="1" fill="#5a9e3a"/></svg><span><b>Golf</b>one round, average green fee (2025)</span></div><div class="pbar"><i style="width:54.7%"></i></div><b class="pv n">$41</b></div>
+   <div class="prow"><div class="pl"><svg class="pic" viewBox="0 0 10 10" aria-hidden="true"><rect x="0" y="0" width="1" height="1" fill="#14283a"/><rect x="1" y="0" width="1" height="1" fill="#14283a"/><rect x="2" y="0" width="1" height="1" fill="#14283a"/><rect x="3" y="0" width="1" height="1" fill="#14283a"/><rect x="4" y="0" width="1" height="1" fill="#14283a"/><rect x="5" y="0" width="1" height="1" fill="#14283a"/><rect x="6" y="0" width="1" height="1" fill="#14283a"/><rect x="7" y="0" width="1" height="1" fill="#14283a"/><rect x="8" y="0" width="1" height="1" fill="#14283a"/><rect x="9" y="0" width="1" height="1" fill="#14283a"/><rect x="4" y="1" width="1" height="1" fill="#14283a"/><rect x="4" y="2" width="1" height="1" fill="#14283a"/><rect x="2" y="3" width="1" height="1" fill="#3a86c8"/><rect x="3" y="3" width="1" height="1" fill="#3a86c8"/><rect x="4" y="3" width="1" height="1" fill="#3a86c8"/><rect x="5" y="3" width="1" height="1" fill="#3a86c8"/><rect x="6" y="3" width="1" height="1" fill="#3a86c8"/><rect x="7" y="3" width="1" height="1" fill="#3a86c8"/><rect x="2" y="4" width="1" height="1" fill="#3a86c8"/><rect x="7" y="4" width="1" height="1" fill="#3a86c8"/><rect x="2" y="5" width="1" height="1" fill="#3a86c8"/><rect x="7" y="5" width="1" height="1" fill="#3a86c8"/><rect x="2" y="6" width="1" height="1" fill="#3a86c8"/><rect x="3" y="6" width="1" height="1" fill="#3a86c8"/><rect x="4" y="6" width="1" height="1" fill="#3a86c8"/><rect x="5" y="6" width="1" height="1" fill="#3a86c8"/><rect x="6" y="6" width="1" height="1" fill="#3a86c8"/><rect x="7" y="6" width="1" height="1" fill="#3a86c8"/><rect x="2" y="7" width="1" height="1" fill="#3a86c8"/><rect x="7" y="7" width="1" height="1" fill="#3a86c8"/></svg><span><b>Skiing</b>one day, average lift ticket (2024–25)</span></div><div class="pbar"><i style="width:100%"></i></div><b class="pv n">$75</b></div>
+   <p class="paynote">Ten days of skiing cost <b class="n">$750</b>, more than a whole basic hiking kit (<b class="n">$596</b>).<span>Some national parks charge an entry fee. Golf and ski prices are averages; famous courses and resorts cost far more.</span></p>
+  </div>
  </div>
 </section>
 
@@ -611,7 +637,7 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
    <li><span>Mile 3 · Why</span><b class="n">45%</b>of Americans spend less than two hours a week in nature. Hiking is how many get it back.</li>
    <li><span>Mile 4 · Who</span><b class="n">26 → 38</b>The average PCT hiker's age, 2013 to 2025. The trail is getting older, and it is still mostly white.</li>
    <li><span>Mile 5 · Where</span><b class="n">10 of 63</b>national parks get half of all visits. The crowd goes to the same few places.</li>
-   <li><span>Mile 6 · Cost</span><b class="n">$596</b>is the floor for a basic day-hike kit. The trail is free. Starting is not.</li>
+   <li><span>Mile 6 · Cost</span><b class="n">$596</b>is the floor for a basic day-hike kit. Not free to start, but free to keep going.</li>
   </ol>
   <h3 class="ch">What I learned along the way</h3>
   <ul class="signs lrn">
@@ -675,6 +701,8 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
     <li><span class="rp">Advnture.</span> <a href="https://advnture.com/features/hiking-costs">How much does hiking cost, really?</a></li>
     <li><span class="rp">Matador Network.</span> <a href="https://matadornetwork.com/read/ultimate-summer-backpacking-gear-guide-newbies/">The ultimate summer backpacking gear guide (Apr 2026)</a></li>
     <li><span class="rp">Halfway Anywhere.</span> <a href="https://www.halfwayanywhere.com/trails/pacific-crest-trail/2026-pct-gear-guide/">2026 PCT Gear Guide</a></li>
+    <li><span class="rp">MyGolfSpy.</span> <a href="https://mygolfspy.com/news-opinion/the-best-golf-course-under-75-in-each-state/">Average U.S. non-resort green fee, $41 in 2025 (National Golf Foundation data)</a></li>
+    <li><span class="rp">The Inertia.</span> <a href="https://www.theinertia.com/?p=303900">Average lift ticket price of $75, 2024–25 (National Ski Areas Association data)</a></li>
    </ul></div>
   </div>
  </div>
@@ -1288,6 +1316,9 @@ function upd(){
 const size=()=>{const sw=svg.clientWidth,sh=svg.clientHeight;if(sw&&sh){const pad=Math.max(0,(560*sw/sh-1000)/2);svg.setAttribute('viewBox',`${(-pad).toFixed(0)} 0 ${(1000+2*pad).toFixed(0)} 560`)}wrap.style.height=(stage.offsetHeight+innerHeight*4.2)+'px';upd();dispatchEvent(new Event('layoutchange'))};
 size();addEventListener('resize',size);addEventListener('scroll',upd,{passive:true});
 }
+</script>
+<script>
+{const p=document.querySelector('.pay');if(p){if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){p.classList.add('on');o.disconnect()}}),{threshold:.3});o.observe(p)}else p.classList.add('on')}}
 </script>
 </body>
 </html>
