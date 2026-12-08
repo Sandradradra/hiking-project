@@ -494,7 +494,7 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
  <div class="hwrap" id="hwrap">
   <div class="hstage" id="hstage">
    <div class="hhead">
-    <span class="mk">Mile 2 · Option A: Trail map</span>
+    <span class="mk">Mile 2</span>
     <h2>How did hiking get here?</h2>
     <p class="hsub"><span class="hs-t">Follow the trail. Every ✕ is a turning point. </span><span class="era" id="era">Building trails · 1819–1916</span></p>
    </div>
@@ -502,20 +502,6 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
     <div class="htrack" id="htrack"></div>
     <svg class="compass" viewBox="0 0 64 64" aria-hidden="true"></svg>
    </div>
-  </div>
- </div>
-</section>
-
-<section class="band meadow hist nofl" id="m2b">
- <div class="hwrap" id="hwrapB">
-  <div class="hstage" id="hstageB">
-   <div class="hhead">
-    <span class="mk">Mile 2 · Option B: Signposts</span>
-    <h2>How did hiking get here?</h2>
-    <p class="hsub"><span class="hs-t">200 years of American trails, one signpost at a time. </span><span class="era" id="eraB">Building trails · 1819–1916</span></p>
-   </div>
-   <div class="htrack" id="htrackB"></div>
-   <svg class="hk2" id="hk2B" width="24" height="36" aria-hidden="true"></svg>
   </div>
  </div>
 </section>
@@ -1225,60 +1211,6 @@ box.innerHTML=D.map(([y,v],k)=>{const n=Math.round(v/2),cls=y===2020?' hot':k===
   const lab=(k===0||y===2020||k===D.length-1)?`<b style="bottom:calc(${n}*((100% - 34px - 62px)/32 + 2px) + 6px)">${v.toFixed(1)} million</b>`:'';
   return `<div class="hkc${cls}">${s}${lab}<em>${y}</em></div>`}).join('');
 new IntersectionObserver((es,ob)=>es.forEach(e=>{if(e.isIntersecting){wrap.classList.add('on');ob.disconnect()}}),{threshold:.3}).observe(box);
-}
-</script>
-<script>
-{
-const E=[
- [1819,"The first trail","Abel and Ethan Crawford cut an <b class='n'>8.5-mile</b> path up Mount Washington, New Hampshire. It is still the oldest continuously maintained hiking trail in the U.S.","19"],
- [1872,"The first national park","Congress protects Yellowstone, creating the world's first national park.","32"],
- [1876,"Hiking clubs begin","The Appalachian Mountain Club is founded in Boston. Historians call 1876 a pivotal year for trail building in the White Mountains.","33"],
- [1910,"The first long trail","Vermont's Green Mountain Club starts building the Long Trail: <b class='n'>273 miles</b>, finished in 1930. It later inspired the Appalachian Trail.","20"],
- [1916,"A home for the parks","The National Park Service is created to look after the growing list of parks.","32"],
- [1921,"A big idea","Benton MacKaye proposes a footpath along the Appalachian Mountains, from Maine to Georgia.","21"],
- [1932,"The West Coast answer","Clinton Clarke proposes a trail from Mexico to Canada: the Pacific Crest Trail.","26"],
- [1937,"The AT is finished","The Appalachian Trail is completed as one continuous footpath.","21"],
- [1948,"The first thru-hike","WWII veteran Earl Shaffer walks the whole AT in <b class='n'>124 days</b>, to \"walk the Army out of his system.\"","22"],
- [1955,"Grandma Gatewood","At <b class='n'>67</b>, Emma Gatewood becomes the first woman to hike the AT alone, in sneakers, with a shower curtain for shelter.","23"],
- [1968,"Protected by law","The National Trails System Act makes the AT and PCT the first <b class='n'>2</b> National Scenic Trails.","24"],
- [1978,"The third giant","The Continental Divide Trail joins the national scenic trails.","25"],
- [1993,"The PCT is complete","A golden-spike ceremony in Soledad Canyon, California, declares the <b class='n'>2,650-mile</b> PCT finished.","26"],
- [1998,"Hiking goes bestseller","Bill Bryson's A Walk in the Woods sends a wave of new hikers to the AT, the \"Bryson bump.\"","27"],
- [2010,"Trails in your pocket","AllTrails launches its iPhone app. Trail maps move from paper to phones.","28"],
- [2014,"The Wild effect","The film of Cheryl Strayed's Wild opens. PCT long-distance permits jump from <b class='n'>2,655</b> to <b class='n'>4,462</b> the next year.","29"],
- [2020,"The pandemic","Gyms close and trails fill: <b class='n'>8.1 million</b> more Americans hike than in 2019.","30"],
- [2026,"Touch grass","Searches for \"hiking\" hit an all-time high and AllTrails passes <b class='n'>100 million</b> members. So who are all these hikers?","31"]
-];
-const ERAS=[[0,"Building trails · 1819–1916"],[5,"The long trails · 1921–1993"],[13,"Stories and screens · 1998–2026"]];
-const N=E.length,wrap=document.getElementById('hwrapB'),stage=document.getElementById('hstageB'),track=document.getElementById('htrackB'),era=document.getElementById('eraB'),hk=document.getElementById('hk2B');
-const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-let S=360,W=0,nodes=[],seed=3;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-const R=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
-function pine(h){const n=Math.max(3,Math.round(h/7));let o='';for(let r=0;r<n;r++){const w=2+r*2;o+=R(14-w,r*6,w*2,6,r%2?'#1f5a35':'#2a6e3f')}o+=R(12,n*6,4,6,'#6b4423');return `<svg class="tree" width="28" height="${n*6+6}" style="shape-rendering:crispEdges">${o}</svg>`}
-function build(){
-  W=stage.clientWidth;S=Math.min(380,Math.max(260,W*.78>380?380:W*.78));
-  let h=`<div class="ground" style="left:${-W}px;width:${(N-1)*S+2*W}px"></div>`;
-  for(let x=-W/2;x<(N-1)*S+W/2;x+=40+rnd()*90){h+=`<div class="tw" style="left:${Math.round(x)}px;opacity:${(.55+rnd()*.45).toFixed(2)}">${pine(30+rnd()*40)}</div>`}
-  E.forEach((e,i)=>{h+=`<div class="node" style="left:${i*S}px;width:${S}px;margin-left:${-S/2}px"><div class="hcard"><h3>${esc(e[1])}</h3><p>${e[2]}</p></div><div class="post"></div><div class="plate">${e[0]}</div></div>`});
-  track.innerHTML=h;nodes=[...track.querySelectorAll('.node')];
-  wrap.style.height=(stage.clientHeight+(N-1)*innerHeight*.42)+'px';
-  dispatchEvent(new Event('layoutchange'));
-}
-const climb=[["..hhh...",".hhhhh..","..sss...","..ss....","bbccc...","bbcccs..","bbccc...","..ppp...","..p.p...",".pp..p..",".k...k..","kk...kk."],["..hhh...",".hhhhh..","..sss...","..ss....","bbccc...","bbcccs..","bbccc...","..ppp...","..pp....","..pp....","..kk....","..kkk..."]];
-const pal={h:'#d6402b',s:'#f2c39b',b:'#ff7a2f',c:'#2f6f3e',p:'#6b4423',k:'#1c2a1f'};
-const spr=f=>climb[f].map((row,y)=>[...row].map((ch,x)=>ch==='.'?'':R(x*3,y*3,3,3,pal[ch])).join('')).join('');
-let fr=0,lastY=0,cur=-1;
-function upd(){
-  const r=wrap.getBoundingClientRect(),span=wrap.offsetHeight-stage.clientHeight,p=Math.min(1,Math.max(0,-r.top/span));
-  track.style.transform=`translateX(${(W/2-p*(N-1)*S).toFixed(1)}px)`;
-  const a=Math.round(p*(N-1));
-  if(a!==cur){cur=a;nodes.forEach((n,i)=>{n.classList.toggle('on',i<=a);n.classList.toggle('cur',i===a)});
-    let lab=ERAS[0][1];ERAS.forEach(([k,l])=>{if(a>=k)lab=l});era.textContent=lab}
-  if(Math.abs(scrollY-lastY)>20){fr^=1;lastY=scrollY;hk.innerHTML=spr(fr)}
-}
-hk.innerHTML=spr(0);
-const roH=new ResizeObserver(()=>{build();cur=-1;upd()});roH.observe(stage);
-addEventListener('scroll',upd,{passive:true});
 }
 </script>
 <script>
