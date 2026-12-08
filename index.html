@@ -132,11 +132,12 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
 .deco{opacity:.55}
 .tlab{position:absolute;width:var(--lw,220px);transform:translateX(-50%);text-align:center;font-size:14px;line-height:1.25;color:#3b2414;pointer-events:none}
 .tlab.up{transform:translate(-50%,-100%)}
-.tlab b{display:block;font-size:20px;color:#7a4e24;opacity:.45;transition:opacity .3s,color .3s}
-.tlab i{display:block;font-style:normal;font-weight:700;font-size:15px;opacity:0;transition:opacity .3s}
+.tlab>b{display:block;font-size:20px;color:#7a4e24;opacity:.45;transition:opacity .3s,color .3s}
+.tlab>i{display:block;font-style:normal;font-weight:700;font-size:15px;opacity:0;transition:opacity .3s}
 .tlab span{display:block;opacity:0;transition:opacity .3s;margin-top:2px}
-.tlab.on b{opacity:1;color:#c2410c}
-.tlab.on i{opacity:1}
+.tlab.on>b{opacity:1;color:#c2410c}
+.tlab.on>i{opacity:1}
+.tlab i i{font-style:italic}
 .tlab.cur span{opacity:1}
 .tlab.cur{background:#fff7e3;border:3px solid #7a4e24;box-shadow:4px 4px 0 #7a4e2455;padding:6px 8px;z-index:2}
 .tlab.cur span .n{font-size:1.05em}
@@ -621,6 +622,7 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
     <li><span class="rp">Backpacker.</span> <a href="https://www.backpacker.com/news-and-events/news/wild-came-out-10-years-ago-and-since-then-the-pacific-crest-trail-has-exploded/">‘Wild’ came out 10 years ago: PCT growth since</a></li>
     <li><span class="rp">Pacific Crest Trail Association.</span> <a href="https://www.pcta.org/wp-content/uploads/2012/07/PCTA-2015-Year-end-Program-Review.pdf">2015 Year-End Program Review (permits)</a></li>
     <li><span class="rp">Outside.</span> <a href="https://www.outsideonline.com/outdoor-adventure/hiking-and-backpacking/pacific-crest-trail-permit-changes/">Pacific Crest Trail permit changes</a></li>
+    <li><span class="rp">The Next Web.</span> <a href="https://thenextweb.com/news/alltrails-the-yelp-for-outdoor-pursuits-partners-with-national-geographic-maps">AllTrails partners with National Geographic (Jan 2012): launch history and early members</a></li>
     <li><span class="rp">SGB Media.</span> <a href="https://sgbonline.com/?p=215306">OIA 2020 topline: 8.1 million more Americans hiked in 2020</a></li>
    </ul></div>
    <div><h3>Mile 3 · Why people hike</h3><ul class="res">
@@ -856,11 +858,12 @@ const E=[
  ["1876","Hiking Clubs","The Appalachian Mountain Club is founded."],
  ["1937","The Appalachian Trail","A continuous trail connects Georgia and Maine."],
  ["1968","Protected Trails","The AT and PCT gain national protection."],
+ ["2010","AllTrails Is Born","The hiking app launches. <b class='n'>100,000</b> members by 2011, <b class='n'>100 million</b> by 2026."],
  ["2014–15","The <i>Wild</i> Effect?","PCT permits jump by nearly <b class='n'>68%</b>."],
  ["2020","The Pandemic Boom","<b class='n'>8.1 million</b> more Americans go hiking."],
  ["2024","A Mainstream Activity","<b class='n'>63.4 million</b> Americans hike, nearly double 2012."]
 ];
-const ERAS=[[0,"Building trails · 1876–1937"],[2,"Protecting trails · 1968"],[3,"Hiking goes mainstream · 2014–2024"]];
+const ERAS=[[0,"Building trails · 1876–1937"],[2,"Protecting trails · 1968"],[3,"Hiking goes digital · 2010"],[4,"Hiking goes mainstream · 2014–2024"]];
 const N=E.length,wrap=document.getElementById('hwrap'),stage=document.getElementById('hstage'),map=document.getElementById('tmap'),track=document.getElementById('htrack'),era=document.getElementById('era'),head=stage.querySelector('.hhead');
 const NS='http://www.w3.org/2000/svg';
 const R=(x,y,w,h,f,o)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"${o?` opacity="${o}"`:''}/>`;
@@ -883,7 +886,7 @@ function build(){
   W=map.clientWidth;H=map.clientHeight;if(!W||!H)return;
   const nar=W<600;S=nar?220:Math.max(300,Math.min(420,W*.3));const lw=nar?190:Math.min(2*S-30,300);
   const x0=W*.42,MWd=x0+(N-1)*S+W*.6;MW=MWd;
-  const yHi=H*.36,yLo=H*.64;xs=E.map((_,i)=>[x0+i*S,i%2?yHi:yLo]);
+  const yHi=H*.42,yLo=H*.66;xs=E.map((_,i)=>[x0+i*S,i%2?yHi:yLo]);
   let d=`M${xs[0][0]-S*.8},${yLo}`;
   d+=` C${xs[0][0]-S*.4},${yLo} ${xs[0][0]-S*.4},${yLo} ${xs[0][0]},${xs[0][1]}`;
   for(let i=1;i<N;i++){const [ax,ay]=xs[i-1],[bx,by]=xs[i],m=(bx-ax)/2,w=(rnd()-.5)*H*.12;d+=` C${ax+m},${ay+w} ${bx-m},${by-w} ${bx},${by}`}
