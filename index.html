@@ -81,7 +81,36 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
 .res .rp{opacity:.75}
 .res li::before{content:"▸ ";color:#ffb27a}
 .res a{color:#e4ecf7}
-/* what is a trail */
+/* what is a trail: scroll animation */
+#def{padding:0 0 28px}
+.dwrap{position:relative}
+.dstage{position:sticky;top:0;height:calc(100svh - var(--bar));overflow:hidden;display:flex;flex-direction:column}
+.dhead{padding:clamp(24px,5vh,56px) max(5vw,20px) 0}
+.dhead h2{font-size:clamp(30px,4vw,54px)}
+.dsvg{flex:1;min-height:0;width:100%;display:block;shape-rendering:crispEdges;overflow:visible}
+.dsvg .pop{transform-box:fill-box;transform-origin:50% 100%;transform:scale(0);opacity:0;transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .2s}
+.dsvg .pop.on{transform:scale(1);opacity:1}
+.dsvg .fade{opacity:0;transition:opacity .4s}
+.dsvg .fade.on{opacity:1}
+.dsvg .dpath{fill:none;stroke:#c99a5b;stroke-width:22;stroke-linecap:round;shape-rendering:geometricPrecision}
+.dsvg .dpath2{fill:none;stroke:#e2bd86;stroke-width:12;stroke-linecap:round;stroke-dasharray:2 18;shape-rendering:geometricPrecision}
+.dsvg .lab text{font:700 26px "JetBrains Mono",ui-monospace,monospace;fill:#1c2a1f}
+.dsvg .lab rect.bg{fill:#fff;stroke:#1c2a1f;stroke-width:3}
+.dsvg .lab line{stroke:#1c2a1f;stroke-width:3;shape-rendering:geometricPrecision}
+.dsvg .lab path{fill:#1c2a1f;shape-rendering:geometricPrecision}
+@media(max-width:700px){.dsvg .lab text{font-size:40px}}
+.deq{position:absolute;left:50%;width:max-content;max-width:94vw;top:clamp(130px,22vh,240px);transform:translate(-50%,20px);opacity:0;transition:opacity .4s,transform .4s;background:#fff;border:4px solid #1c2a1f;box-shadow:6px 6px 0 #1c2a1f33;padding:12px 18px;display:grid;gap:10px;font:700 clamp(15px,1.8vw,22px) "JetBrains Mono",ui-monospace,monospace;color:#1c2a1f;white-space:nowrap}
+.deq.on{opacity:1;transform:translate(-50%,0)}
+.deq .row{display:flex;align-items:center;gap:clamp(6px,1vw,12px);justify-content:center}
+.deq .row.r2{opacity:0;transition:opacity .4s .5s}
+.deq.on2 .row.r2{opacity:1}
+.deq svg{width:clamp(22px,3.4vw,42px);height:auto;shape-rendering:crispEdges}
+.dsvg.done .lab{opacity:0}
+@media(max-width:600px){.deq{font-size:13px;padding:10px 12px;gap:8px}.deq .row{gap:5px}}
+.deq b{color:#c2410c;font-size:1.25em}
+.deq i{font-style:normal;opacity:.6}
+@media(prefers-reduced-motion:reduce){.dsvg .pop,.dsvg .fade,.deq,.deq .row.r2{transition:none}}
+/* what is a trail (old) */
 .defw{max-width:780px}
 .defw h3{font-size:clamp(26px,3vw,36px);margin-bottom:16px}
 .dq{font-size:clamp(19px,2vw,24px);line-height:1.4;border-left:6px solid var(--accent);padding:4px 0 4px 16px;margin:0 0 18px}
@@ -407,11 +436,12 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
 </header>
 
 <section class="band meadow nofl" id="def" data-name="What is a trail?">
- <div class="wrap defw">
-  <span class="mk">Before we start</span>
-  <h3>What is a trail?</h3>
-  <p class="dq">“A marked or established path or route especially through a forest or mountainous region.”<span>Merriam-Webster</span></p>
-  <p>U.S. land agencies define it as a <b>linear route managed for people traveling on foot, on horseback, by bike or by off-road vehicle</b> (USDA Forest Service). In this story, a trail is any path that takes you into nature, from a one-mile loop in a city park to the <b class="n">2,650-mile</b> Pacific Crest Trail.</p>
+ <div class="dwrap" id="dwrap">
+  <div class="dstage" id="dstage">
+   <div class="dhead"><span class="mk">Before we start</span><h2>What is a trail?</h2></div>
+   <svg class="dsvg" id="dsvg" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A path, trees, mountains and a stream make a trail. A person walking it is hiking."></svg>
+   <div class="deq" id="deq" aria-hidden="true"></div>
+  </div>
  </div>
 </section>
 
@@ -1249,6 +1279,65 @@ function upd(){
 hk.innerHTML=spr(0);
 const roH=new ResizeObserver(()=>{build();cur=-1;upd()});roH.observe(stage);
 addEventListener('scroll',upd,{passive:true});
+}
+</script>
+<script>
+{
+const svg=document.getElementById('dsvg'),wrap=document.getElementById('dwrap'),stage=document.getElementById('dstage'),eq=document.getElementById('deq');
+const R=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+const tree=(x,y,s=1)=>{let o='';const g=['#2f6f3e','#3f8a4e'];for(let r=0;r<5;r++){const w=(12+r*10)*s;o+=R(x-w/2,y-(90-r*14)*s,w,14*s,g[r%2])}return o+R(x-5*s,y-20*s,10*s,20*s,'#6b4423')};
+const mtn=(x,base,hgt,wid,c)=>{let o='';const st=20,n=Math.round(hgt/st);for(let i=0;i<n;i++){const w=wid*(i+1)/n;o+=R(x-w/2,base-hgt+i*st,w,st+1,i<2?'#f4f7f2':c)}return o};
+const HK=["..hhh...",".hhhhh..","..sss...","..ss....","bbccc...","bbcccs..","bbccc...","..ppp...","..p.p...",".pp..p..",".k...k..","kk...kk."],PAL={h:'#d6402b',s:'#f2c39b',b:'#ff7a2f',c:'#2f6f3e',p:'#6b4423',k:'#1c2a1f'};
+const sprite=(sc)=>HK.map((r,y)=>[...r].map((c,x)=>c==='.'?'':R(x*sc,y*sc,sc,sc,PAL[c])).join('')).join('');
+// label with arrow: box at (bx,by), arrow to (tx,ty)
+const lab=(id,txt,bx,by,tx,ty)=>{const w=txt.length*17+28;return `<g class="lab fade" id="${id}"><line x1="${bx}" y1="${by+(ty>by?22:-22)}" x2="${tx}" y2="${ty}"/><path d="M${tx},${ty} l${ty>by?-8:-8},${ty>by?-12:12} l16,0z" transform="rotate(${Math.atan2(ty-by,tx-bx)*180/Math.PI-90+ (ty>by?0:180)} ${tx} ${ty})"/><rect class="bg" x="${bx-w/2}" y="${by-22}" width="${w}" height="44"/><text x="${bx}" y="${by+9}" text-anchor="middle">${txt}</text></g>`};
+const D='M-20,515 C150,520 230,455 380,462 S620,520 760,470 S930,420 1020,428';
+let o='';
+o+=`<g id="d-mtn" class="pop">${mtn(640,400,230,300,'#7d8b99')}${mtn(820,400,290,340,'#66727f')}${mtn(960,400,190,240,'#7d8b99')}</g>`;
+o+=R(-1500,398,4000,170,'#8cc56b')+R(-1500,398,4000,8,'#6fae4f');
+o+=`<g id="d-water" class="pop">${R(60,420,120,10,'#3a86c8')}${R(40,430,170,12,'#5fa8d3')}${R(70,442,110,8,'#3a86c8')}</g>`;
+o+=`<path id="d-path" class="dpath" d="${D}"/><path id="d-path2" class="dpath2" d="${D}"/>`;
+const TR=[[250,440],[330,430],[540,452],[600,445],[880,436],[945,440],[120,500]];
+o+=`<g id="d-trees">${TR.map(([x,y],i)=>`<g class="pop" style="transition-delay:${i*.08}s">${tree(x,y,i%2?1:.85)}</g>`).join('')}</g>`;
+o+=`<g id="d-hk" class="fade"><g id="d-hks">${sprite(5)}</g></g>`;
+o+=`<g id="d-dist" class="fade">${R(40,548,920,4,'#1c2a1f')}${R(40,538,4,22,'#1c2a1f')}${R(956,538,4,22,'#1c2a1f')}</g>`;
+o+=lab('l-path','a path',900,500,900,444);
+o+=lab('l-tree','trees',330,250,330,330);
+o+=lab('l-mtn','mountains',700,110,800,150);
+o+=lab('l-water','water',110,320,118,416);
+o+=lab('l-you','you',0,0,0,0);
+o+=lab('l-dist','a few miles',470,548,470,548);
+svg.innerHTML=o;
+// tidy the distance label (no arrow) and the moving "you" label
+svg.querySelector('#l-dist line').remove();svg.querySelector('#l-dist path').remove();
+const fit=()=>svg.querySelectorAll('.lab').forEach(g=>{const t=g.querySelector('text'),b=g.querySelector('rect.bg');const w=t.getComputedTextLength()+28,cx=+t.getAttribute('x');b.setAttribute('width',w.toFixed(0));b.setAttribute('x',(cx-w/2).toFixed(0));const fs=parseFloat(getComputedStyle(t).fontSize);b.setAttribute('height',(fs+18).toFixed(0));b.setAttribute('y',(+t.getAttribute('y')-fs*.35-(fs+18)/2).toFixed(0))});
+fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
+const path=svg.querySelector('#d-path'),path2=svg.querySelector('#d-path2'),L=path.getTotalLength(),hk=svg.querySelector('#d-hk'),you=svg.querySelector('#l-you');
+path.style.strokeDasharray=L;path.style.strokeDashoffset=L;
+// equation panel
+const mini=(g,pal,sc=4)=>`<svg viewBox="0 0 ${g[0].length*sc} ${g.length*sc}">${g.map((r,y)=>[...r].map((c,x)=>c==='.'?'':R(x*sc,y*sc,sc,sc,pal[c])).join('')).join('')}</svg>`;
+const IP=mini(["..........","..........","bbb.......","bbbbbb....","..bbbbbbbb","......bbbb",".........."],{b:'#c99a5b'}),
+IT=mini(["....g....","...ggg...","..ggggg..","...ggg...","..ggggg..",".ggggggg.","....t....","....t...."],{g:'#2f6f3e',t:'#6b4423'}),
+IM=mini(["....w....","...www...","..wsssw..","..sssss..",".sssssss.","sssssssss"],{w:'#f4f7f2',s:'#66727f'}),
+IW=mini(["...ww...","..wwww..","........",".bbbbbb.","..bbbb..","........"],{w:'#5fa8d3',b:'#3a86c8'}),
+IH=mini(HK,PAL,3);
+eq.innerHTML=`<div class="row">${IP}<i>+</i>${IT}<i>+</i>${IM}<i>+</i>${IW}<i>=</i><b>TRAIL</b></div><div class="row r2">${IH}<i>+</i><b style="color:#1c2a1f">TRAIL</b><i>=</i><b>HIKING</b></div>`;
+const T=[['#d-path',.06],['#l-path',.14],['#d-trees',.2],['#l-tree',.26],['#d-mtn',.34],['#l-mtn',.4],['#d-water',.46],['#l-water',.5],['#d-hk',.56],['#l-you',.58],['#d-dist',.76],['#l-dist',.78]];
+let fr=0,ly=0;
+function upd(){
+  const r=wrap.getBoundingClientRect(),span=wrap.offsetHeight-stage.offsetHeight,p=Math.min(1,Math.max(0,-r.top/span));
+  path.style.strokeDashoffset=(L*(1-Math.min(1,p/.14))).toFixed(1);path2.style.opacity=p>.14?1:0;
+  T.forEach(([sel,t])=>{const el=svg.querySelector(sel);if(sel==='#d-trees')el.querySelectorAll('.pop').forEach(g=>g.classList.toggle('on',p>=t));else el.classList.toggle('on',p>=t)});
+  const q=Math.min(1,Math.max(0,(p-.56)/.36)),pt=path.getPointAtLength(L*(.03+q*.9));
+  hk.setAttribute('transform',`translate(${(pt.x-20).toFixed(1)},${(pt.y-62).toFixed(1)})`);
+  const yb=you.querySelector('rect'),yt=you.querySelector('text'),yl=you.querySelector('line'),ya=you.querySelector('path'),w=+yb.getAttribute('width'),bh=+yb.getAttribute('height');
+  const bx=pt.x,by=pt.y-120;yb.setAttribute('x',bx-w/2);yb.setAttribute('y',by-bh/2);yt.setAttribute('x',bx);yt.setAttribute('y',by+9);
+  yl.setAttribute('x1',bx);yl.setAttribute('y1',by+bh/2);yl.setAttribute('x2',bx);yl.setAttribute('y2',pt.y-66);ya.setAttribute('d',`M${bx},${pt.y-64} l-8,-12 l16,0z`);ya.removeAttribute('transform');
+  if(Math.abs(scrollY-ly)>24){fr^=1;ly=scrollY;svg.querySelector('#d-hks').setAttribute('transform',fr?'translate(40,0) scale(-1,1)':'')}
+  svg.classList.toggle('done',p>=.86);eq.classList.toggle('on',p>=.86);eq.classList.toggle('on2',p>=.93);
+}
+const size=()=>{const sw=svg.clientWidth,sh=svg.clientHeight;if(sw&&sh){const pad=Math.max(0,(560*sw/sh-1000)/2);svg.setAttribute('viewBox',`${(-pad).toFixed(0)} 0 ${(1000+2*pad).toFixed(0)} 560`)}wrap.style.height=(stage.offsetHeight+innerHeight*4.2)+'px';upd();dispatchEvent(new Event('layoutchange'))};
+size();addEventListener('resize',size);addEventListener('scroll',upd,{passive:true});
 }
 </script>
 </body>
