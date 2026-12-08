@@ -496,7 +496,7 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
    <div class="hhead">
     <span class="mk">Mile 2</span>
     <h2>How did hiking get here?</h2>
-    <p class="hsub"><span class="hs-t">Follow the trail. Every ✕ is a turning point. </span><span class="era" id="era">Building trails · 1819–1916</span></p>
+    <p class="hsub"><span class="hs-t">Follow the trail. Every ✕ is a turning point. </span><span class="era" id="era">Building trails · 1876–1937</span></p>
    </div>
    <div class="tmap" id="tmap">
     <div class="htrack" id="htrack"></div>
@@ -853,26 +853,14 @@ document.fonts&&document.fonts.ready.then(go);
 <script>
 {
 const E=[
- [1819,"The first trail","<b class='n'>8.5 miles</b> up Mount Washington."],
- [1872,"Yellowstone","The world's first national park."],
- [1876,"Hiking clubs","The Appalachian Mountain Club forms."],
- [1910,"The Long Trail","<b class='n'>273 miles</b> across Vermont."],
- [1916,"Park Service","The National Park Service is born."],
- [1921,"A big idea","A footpath from Maine to Georgia."],
- [1932,"West Coast","The Pacific Crest Trail is proposed."],
- [1937,"AT finished","One footpath, Georgia to Maine."],
- [1948,"First thru-hike","The whole AT in <b class='n'>124 days</b>."],
- [1955,"Grandma Gatewood","Age <b class='n'>67</b>, alone, in sneakers."],
- [1968,"Protected by law","AT and PCT become National Scenic Trails."],
- [1978,"The CDT","A third long trail joins."],
- [1993,"PCT complete","<b class='n'>2,650 miles</b>, finished."],
- [1998,"A bestseller","<i>A Walk in the Woods</i> sends hikers to the AT."],
- [2010,"AllTrails","Trail maps move to phones."],
- [2014,"<i>Wild</i>","PCT permits: <b class='n'>2,655 → 4,462</b>."],
- [2020,"The pandemic","<b class='n'>+8.1 million</b> hikers in one year."],
- [2026,"Touch grass","Searches hit an all-time high."]
+ ["1876","Hiking Clubs","The Appalachian Mountain Club is founded."],
+ ["1937","The Appalachian Trail","A continuous trail connects Georgia and Maine."],
+ ["1968","Protected Trails","The AT and PCT gain national protection."],
+ ["2014–15","The <i>Wild</i> Effect?","PCT permits jump by nearly <b class='n'>68%</b>."],
+ ["2020","The Pandemic Boom","<b class='n'>8.1 million</b> more Americans go hiking."],
+ ["2024","A Mainstream Activity","<b class='n'>63.4 million</b> Americans hike, nearly double 2012."]
 ];
-const ERAS=[[0,"Building trails · 1819–1916"],[5,"The long trails · 1921–1993"],[13,"Stories and screens · 1998–2026"]];
+const ERAS=[[0,"Building trails · 1876–1937"],[2,"Protecting trails · 1968"],[3,"Hiking goes mainstream · 2014–2024"]];
 const N=E.length,wrap=document.getElementById('hwrap'),stage=document.getElementById('hstage'),map=document.getElementById('tmap'),track=document.getElementById('htrack'),era=document.getElementById('era'),head=stage.querySelector('.hhead');
 const NS='http://www.w3.org/2000/svg';
 const R=(x,y,w,h,f,o)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"${o?` opacity="${o}"`:''}/>`;
@@ -893,7 +881,7 @@ function deco(x,y,k){ // little pixel landmarks drawn in brown ink
 function build(){
   const top=(head.offsetTop+head.offsetHeight)+12;map.style.setProperty('--mtop',top+'px');
   W=map.clientWidth;H=map.clientHeight;if(!W||!H)return;
-  const nar=W<600;S=nar?190:Math.max(230,Math.min(300,W*.22));const lw=nar?170:Math.min(2*S-30,260);
+  const nar=W<600;S=nar?220:Math.max(300,Math.min(420,W*.3));const lw=nar?190:Math.min(2*S-30,300);
   const x0=W*.42,MWd=x0+(N-1)*S+W*.6;MW=MWd;
   const yHi=H*.36,yLo=H*.64;xs=E.map((_,i)=>[x0+i*S,i%2?yHi:yLo]);
   let d=`M${xs[0][0]-S*.8},${yLo}`;
@@ -910,7 +898,7 @@ function build(){
   path=track.querySelector('.tp-all');clip=track.querySelector('#tcr');hk=track.querySelector('.thk');labels=[...track.querySelectorAll('.tlab')];
   total=path.getTotalLength();
   lens=xs.map(([x])=>{let lo=0,hi=total;for(let k=0;k<30;k++){const m=(lo+hi)/2;path.getPointAtLength(m).x<x?lo=m:hi=m}return hi});
-  wrap.style.height=(stage.clientHeight+(N-1)*innerHeight*.45)+'px';
+  wrap.style.height=(stage.clientHeight+(N-1)*innerHeight*.8)+'px';
   cur=-1;upd();dispatchEvent(new Event('layoutchange'));
 }
 function upd(){
