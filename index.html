@@ -160,12 +160,13 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
 .hkc{flex:1;display:flex;flex-direction:column-reverse;gap:2px;position:relative;height:100%;justify-content:flex-start}
 .hkc i{display:block;flex:none;height:calc((100% - 34px - 62px)/32);min-height:4px;background:#5aa042;opacity:0;transform:translateY(-6px);transition:opacity .15s,transform .15s}
 .hkc.hot i{background:#ff7a2f}
+.hkc .cv{display:block;width:max-content;margin:0 auto 4px;background:#ff7a2f;color:#1c1005;font-weight:700;font-size:.85em;padding:1px 6px}
 .hkc.last i{background:#2f6f3e}
 .hk1.on .hkc i{opacity:1;transform:none}
 .hkc b{position:absolute;left:50%;transform:translateX(-50%);text-align:center;font-size:clamp(12px,1.2vw,16px);white-space:nowrap;opacity:0;transition:opacity .3s}
 .hk1.on .hkc b{opacity:1;transition-delay:1.4s}
 .hkc em{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);font-style:normal;font-size:clamp(11px,1vw,14px)}
-@media(max-width:600px){.hkc:nth-child(even):not(.last) em{visibility:hidden}}
+@media(max-width:600px){.hkc:nth-child(even):not(.last) em,.hkc:nth-last-child(2) em{visibility:hidden}}
 .hknotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:14px;margin-top:46px}
 .hknotes p{margin:0;background:var(--card);border:3px solid var(--sink);padding:12px 14px;font-size:15px}
 .hknotes .n{display:block;margin-bottom:4px}
@@ -1266,7 +1267,7 @@ const D=[[2010,32.53],[2011,33.49],[2012,34.52],[2013,34.38],[2014,36.22],[2015,
 const box=document.getElementById('hkbars'),wrap=box.closest('.hk1');
 box.innerHTML=D.map(([y,v],k)=>{const n=Math.round(v/2),cls=y===2020?' hot':k===D.length-1?' last':'';let s='';
   for(let i=0;i<n;i++)s+=`<i style="transition-delay:${(k*.06+i*.025).toFixed(3)}s"></i>`;
-  const lab=(k===0||y===2020||k===D.length-1)?`<b style="bottom:calc(${n}*((100% - 34px - 62px)/32 + 2px) + 6px)">${v.toFixed(1)} million</b>`:'';
+  const lab=(k===0||y===2020||k===D.length-1)?`<b style="bottom:calc(${n}*((100% - 34px - 62px)/32 + 2px) + 6px)">${y===2020?'<span class="cv">COVID-19</span>':''}${v.toFixed(1)} million</b>`:'';
   return `<div class="hkc${cls}">${s}${lab}<em>${y}</em></div>`}).join('');
 new IntersectionObserver((es,ob)=>es.forEach(e=>{if(e.isIntersecting){wrap.classList.add('on');ob.disconnect()}}),{threshold:.3}).observe(box);
 }
