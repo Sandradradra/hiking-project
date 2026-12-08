@@ -392,7 +392,11 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
 .globe{position:absolute;inset:0;width:100%;height:100%;shape-rendering:crispEdges;opacity:0;transform:scale(.85);transition:opacity .3s,transform .3s}
 .wstage.line .globe{opacity:1;transform:none;transition:opacity .5s .2s,transform .6s .2s}
 .wring{position:absolute;inset:0}
-.wring i{position:absolute;width:18px;height:27px;opacity:0;transition:opacity .15s}
+.wring i{position:absolute;opacity:0;transition:opacity .15s}
+.wring i svg{display:block;width:100%;height:100%}
+.wnum{position:absolute;transform:translateX(-100%);font:700 14px "JetBrains Mono",ui-monospace,monospace;font-style:normal;color:#1c2a1f;opacity:0;transition:opacity .2s;white-space:nowrap}
+.wstage.line .wnum{opacity:1}
+@media(max-width:600px){.wnum{font-size:11px}}
 .wstage.line .wring i{opacity:1;transition:opacity .2s}
 .wpct{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#fff;opacity:0;transition:opacity .2s;text-shadow:3px 3px 0 #1c2a1f,-2px -2px 0 #1c2a1f,2px -2px 0 #1c2a1f,-2px 2px 0 #1c2a1f}
 .wpct b{display:block;font:700 clamp(44px,7vw,88px)/1 "JetBrains Mono",ui-monospace,monospace}
@@ -514,9 +518,8 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
   <div class="wearth" id="wearth" aria-live="polite">
    <svg class="globe" id="globe" aria-hidden="true"></svg>
    <div class="wring" id="wring" aria-hidden="true"></div>
-   <div class="wpct"><b>72%</b><span>around the Earth</span></div>
   </div>
-  <p class="wcap" id="wcap">Stand all <b class="n">63.4 million</b> hikers shoulder to shoulder, about 18 inches each, and the line runs <b class="n">18,000 miles</b>.<span>That's <b class="n">72%</b> of the way around the Earth.</span></p>
+  <p class="wcap" id="wcap">Stand all <b class="n">63.4 million</b> hikers shoulder to shoulder, about 18 inches each, and the line runs <b class="n">18,000 miles</b>.<span>That's coast to coast across the U.S. <b class="n">6 times</b>.</span></p>
   <div class="wground"></div>
  </div>
  <div class="steps wsteps" id="wsteps"></div>
@@ -629,7 +632,7 @@ h2{font-size:clamp(34px,4.4vw,52px);margin-bottom:16px}
     <li><span class="rp">REI.</span> <a href="https://www.rei.com/blog/?p=202941">American Nature &amp; Health Survey</a></li>
     <li><span class="rp">Business Insider via AOL.</span> <a href="https://www.aol.com/articles/walk-dont-run-latest-workout-200201548.html">“Walk, don't run” (Dec 2025): Strava hiking clubs</a></li>
     <li><span class="rp">Outdoor Industry Association.</span> <a href="https://outdoorindustry.org/2026-hiking-report/">2026 Hiking Report: 63.4 million hikers in 2024</a></li>
-    <li><span class="rp">NASA.</span> <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html">Earth Fact Sheet (Earth's circumference)</a></li>
+    <li><span class="rp">Wikipedia.</span> <a href="https://en.wikipedia.org/wiki/Contiguous_United_States">Contiguous United States (about 2,800 miles coast to coast)</a></li>
    </ul></div>
    <div><h3>Mile 4 · Who's on the trail</h3><ul class="res">
     <li><span class="rp">Outdoor Industry Association.</span> <a href="https://material-civet.files.svdcdn.com/production/images/documents/2025-OIA_Participation_Trends_Full_Report_2025-12-15-211912_fchj.pdf">2025 Outdoor Participation Trends Report</a></li>
@@ -1140,30 +1143,28 @@ const SH=["#8fd3ff","#ffd34d","#b9e28c","#f2a7c3","#c9b8f0","#f7c58b","#9fe0d0",
 let ch='';for(let i=0;i<90;i++){const x=(rnd()*96+2).toFixed(1),y=(rnd()*30).toFixed(1);ch+=`<div class="wm" style="--x0:${x}%;--y0:calc(18% + ${y}%);transition-delay:${(rnd()*.9).toFixed(2)}s">${spr(MINI,{h:'#14140f',r:'#14140f',s:SK[Math.floor(rnd()*5)],c:SH[Math.floor(rnd()*8)]},3)}</div>`}
 crowd.innerHTML=ch;
 {const earth=document.getElementById('wearth'),globe=document.getElementById('globe'),ring=document.getElementById('wring'),cap=document.getElementById('wcap'),head=stage.querySelector('.whead'),wms=[...crowd.querySelectorAll('.wm')];
-  const F=.72;let rs=7,lastKey='';const rr=()=>(rs=rs*16807%2147483647)/2147483647;
+  const US=["...##########...............................................", "...##################.......................................", "...########################.............................##..", "...#############################........................###.", "..###################################...................####", "..###################################...................###.", ".#########################################...........#####..", ".##########################################.........######..", ".#######################################.###.......#######..", ".######################################..###......########..", "#######################################.#####...##########..", "#######################################..####...########....", "########################################.####..########.....", "#######################################################.....", "#######################################################.....", ".#####################################################......", ".#####################################################......", ".#####################################################......", ".#####################################################......", ".#####################################################......", "..####################################################......", "...###################################################......", "....#################################################.......", ".....###############################################........", ".....##############################################.........", "........##########################################..........", "..........#######################################...........", "............#####################################...........", "..................###############################...........", "...................##############################...........", "..........................##############...######...........", "..........................#############........###..........", "..........................######.....#.........####.........", "..........................####..................###.........", "..........................###....................###........", "...........................##....................###........", "............................#.....................#........."];
+  const NR=US.length,NC=US[0].length,LINES=[4,9,14,19,24,28],PART=.43;
+  let rs=7,lastKey='';const rr=()=>(rs=rs*16807%2147483647)/2147483647;
+  const ext=r=>{const s=US[r],a=s.indexOf('#'),b=s.lastIndexOf('#');return [a,b+1]};
   const geo=()=>{const W=stage.clientWidth,H=stage.clientHeight;if(!W||!H)return;
-    const top=(head?head.offsetTop+head.offsetHeight:120)+16,capH=W<600?190:150,avail=H-top-capH-24;
-    const r0=Math.max(60,Math.min((avail-64)/2,(W-80)/2,250)),cx=W/2,cy=top+32+r0,S=(r0+34)*2;
-    const key=[W,H,Math.round(r0)].join();if(key===lastKey)return;lastKey=key;
-    Object.assign(earth.style,{left:(cx-S/2)+'px',top:(cy-S/2)+'px',width:S+'px',height:S+'px'});
-    cap.style.top=(cy+r0+40)+'px';
-    const pb=earth.querySelector('.wpct b'),ps=earth.querySelector('.wpct span');pb.style.fontSize=Math.round(Math.min(88,r0*.48))+'px';ps.style.fontSize=Math.round(Math.max(12,Math.min(20,r0*.11)))+'px';
-    // pixel globe
-    const c=S/2,px=6;let g='';
-    for(let y=-r0;y<r0;y+=px)for(let x=-r0;x<r0;x+=px){const d=Math.hypot(x+px/2,y+px/2);if(d>r0)continue;
-      const u=(x+r0)/r0,v=(y+r0)/r0,land=Math.sin(u*4.1+1)+Math.cos(v*3.3-.4)+Math.sin((u+v)*2.7)*.9>1.1;
-      const edge=d>r0-px;g+=`<rect x="${(c+x).toFixed(0)}" y="${(c+y).toFixed(0)}" width="${px}" height="${px}" fill="${edge?'#1c2a1f':land?'#6fb35a':'#5fa8d3'}"/>`}
-    const rr2=r0+14,a0=-Math.PI/2+F*2*Math.PI,a1=-Math.PI/2+2*Math.PI,P=a=>[(c+rr2*Math.cos(a)).toFixed(1),(c+rr2*Math.sin(a)).toFixed(1)];
-    g+=`<path d="M${P(a0)} A${rr2} ${rr2} 0 0 1 ${P(a1-.0001)}" fill="none" stroke="#1c2a1f" stroke-width="3" stroke-dasharray="6 8" opacity=".45" style="shape-rendering:geometricPrecision"/>`;
-    globe.setAttribute('viewBox',`0 0 ${S} ${S}`);globe.innerHTML=g;
-    // ring of hikers, feet on the globe
-    const n=Math.floor(F*2*Math.PI*(r0+13)/15);let o='';rs=7;
-    for(let i=0;i<n;i++){const deg=(i+.5)/n*F*360;o+=`<i style="left:${c-9}px;top:${c-r0-27}px;transform-origin:9px ${r0+27}px;transform:rotate(${deg.toFixed(2)}deg);transition-delay:${(.7+i/n*1).toFixed(2)}s">${spr(MINI,{h:'#14140f',r:'#14140f',s:SK[Math.floor(rr()*5)],c:SH[Math.floor(rr()*8)]},3)}</i>`}
+    const top=(head?head.offsetTop+head.offsetHeight:120)+20,capH=W<600?210:175,avail=H-top-capH-20;
+    const cs=Math.max(4,Math.floor(Math.min((W-60)/NC,avail/NR))),MW=cs*NC,MH=cs*NR,ox=Math.round((W-MW)/2)+14,oy=Math.round(top+(avail-MH)/2);
+    const key=[W,H,cs].join();if(key===lastKey)return;lastKey=key;
+    Object.assign(earth.style,{left:ox+'px',top:oy+'px',width:MW+'px',height:MH+'px'});
+    cap.style.top=(oy+MH+24)+'px';
+    let g='';US.forEach((row,y)=>[...row].forEach((c,x)=>{if(c==='#')g+=`<rect x="${x*cs}" y="${y*cs}" width="${cs-1}" height="${cs-1}" fill="${(x*3+y)%7?'#8fc46f':'#7fb860'}"/>`}));
+    globe.setAttribute('viewBox',`0 0 ${MW} ${MH}`);globe.innerHTML=g;
+    const sc=cs>=9?3:2,sw=6*sc,sh=9*sc,gap=sw-1;let o='';rs=7;
+    const lines=LINES.map(r=>[r,1]).concat([[31,PART]]);
+    lines.forEach(([r,f],li)=>{const [a,b]=ext(r),x0=a*cs,x1=x0+(b-a)*cs*f,y=(r+1)*cs,n=Math.max(2,Math.floor((x1-x0)/gap));
+      o+=`<em class="wnum" style="left:${x0-6}px;top:${y-sh*.8}px;transition-delay:${(.7+li*.28).toFixed(2)}s">${f<1?'+0.4':(li+1)+'×'}</em>`;
+      for(let i=0;i<n;i++){const x=x0+i*(x1-x0-sw)/(n-1);o+=`<i style="left:${x.toFixed(1)}px;top:${(y-sh).toFixed(1)}px;width:${sw}px;height:${sh}px;transition-delay:${(.7+li*.28+i/n*.25).toFixed(2)}s">${spr(MINI,{h:'#14140f',r:'#14140f',s:SK[Math.floor(rr()*5)],c:SH[Math.floor(rr()*8)]},sc)}</i>`}});
     ring.innerHTML=o;
-    // crowd targets on the ring (percent of stage)
-    wms.forEach((w,i)=>{const a=-Math.PI/2+(i+.5)/wms.length*F*2*Math.PI,x=cx+(r0+13)*Math.cos(a),y=cy+(r0+13)*Math.sin(a);
-      w.style.setProperty('--x1',(x/W*100).toFixed(2)+'%');w.style.setProperty('--y1',((H-y-13)/H*100).toFixed(2)+'%')})};
+    wms.forEach((w,i)=>{const li=i%6,r=LINES[li],[a,b]=ext(r),t=(Math.floor(i/6)+.5)/Math.ceil(wms.length/6),x=ox+(a+(b-a)*t)*cs,y=oy+(r+1)*cs;
+      w.style.setProperty('--x1',(x/W*100).toFixed(2)+'%');w.style.setProperty('--y1',((H-y)/H*100).toFixed(2)+'%')})};
   geo();new ResizeObserver(geo).observe(stage)}
+
 steps.innerHTML=Array.from({length:N+1},(_,i)=>`<div class="wstep" data-s="${i}"></div>`).join('');
 const wps=[...field.querySelectorAll('.wp')];
 function set(k){wps.forEach((w,i)=>{w.classList.toggle('in',i<=k&&k<N);w.classList.toggle('cur',i===k)});
