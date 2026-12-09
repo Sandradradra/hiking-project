@@ -1035,7 +1035,7 @@ function layout(){
     for(let j=0;j<b.cnt;j++){const el=people[idx++],cx=b.x+(j%b.cols)*pw+(b.bw-b.cols*pw)/2,cy=base-(Math.floor(j/b.cols)+1)*ph;
       el.style.transform=`translate(${cx}px,${cy}px)`;el.style.setProperty('--sh',on?'#ff7a2f':GC[b.k%GC.length]);el.classList.toggle('dim',!!st.hl&&!on);el.style.opacity=''}
     const lab=document.createElement('div');lab.className='glab'+(on?' on':'');lab.style.left=b.x+'px';lab.style.top=(base+6)+'px';lab.style.width=b.bw+'px';
-    lab.innerHTML=`<b class="n">${cats[b.k][1]<1?'<1':Math.round(cats[b.k][1])}%</b><span></span>`;lab.lastChild.textContent=cats[b.k][0];cw.appendChild(lab)});
+    lab.innerHTML=`<b class="n">${b.cnt<1?'<1':b.cnt}%</b><span></span>`;lab.lastChild.textContent=cats[b.k][0];cw.appendChild(lab)});
   for(;idx<100;idx++)people[idx].style.opacity='0';
   
   document.querySelectorAll('#m4 .def').forEach(d=>d.classList.toggle('on',d.dataset.d===st.g));
